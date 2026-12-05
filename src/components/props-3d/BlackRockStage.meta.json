@@ -1,0 +1,89 @@
+{
+  "id": "3d.BlackRockStage",
+  "name": "BlackRockStage",
+  "version": "1.0.0",
+  "domain": "3d",
+  "category": "stage-environment",
+  "tier": "tier-1-universal",
+  "aesthetic": "Cybernetic Organic Brutalism",
+  "description": "Bệ đá núi lửa bazan nguyên khối tạo hình 100% bằng toán học Procedural Vertex Displacement, sở hữu vùng mặt sàn trung tâm phẳng tuyệt đối để đặt MacBook/Phone 3D Mockup kèm rìa mỏm đá vát cạnh và rãnh địa chất phát quang tùy chọn.",
+  "hasProgressProp": true,
+  "boundingBox": {
+    "x": 4.8,
+    "y": 0.9,
+    "z": 4.8
+  },
+  "sockets": {
+    "mockupSurfaceAnchor": [0, 0.35, 0],
+    "baseGroundAnchor": [0, -0.35, 0]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "proceduralDisplacement": true,
+    "flatMockupLanding": true
+  },
+  "defaultProps": {
+    "progress": 0,
+    "rockColor": "#121316",
+    "roughness": 0.88,
+    "floating": false,
+    "floatAmplitude": 0.04,
+    "plateauRadius": 1.9,
+    "emissiveFissures": false,
+    "fissureColor": "#00e5ff"
+  },
+  "propsSchema": {
+    "progress": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "default": 0,
+      "description": "Điều khiển góc xoay chu kỳ nhẹ và pha dao động năng lượng khe nứt (0.0 -> 1.0)."
+    },
+    "rockColor": {
+      "type": "string",
+      "default": "#121316",
+      "supportsCssVariables": true,
+      "description": "Màu đá bazan than chì Obsidian, hỗ trợ fallback biến CSS."
+    },
+    "roughness": {
+      "type": "number",
+      "min": 0.05,
+      "max": 1,
+      "default": 0.88,
+      "description": "Độ nhám PBR của bề mặt đá núi lửa phong hóa."
+    },
+    "floating": {
+      "type": "boolean",
+      "default": false,
+      "description": "Kích hoạt trạng thái lơ lửng không trọng lực qua useFrame."
+    },
+    "floatAmplitude": {
+      "type": "number",
+      "min": 0,
+      "max": 0.25,
+      "default": 0.04,
+      "description": "Biên độ dao động dọc khi bật chế độ floating."
+    },
+    "plateauRadius": {
+      "type": "number",
+      "min": 1.1,
+      "max": 2.15,
+      "default": 1.9,
+      "description": "Bán kính mặt sàn phẳng tuyệt đối tại cao độ y = +0.35 dành cho thiết bị mockup."
+    },
+    "emissiveFissures": {
+      "type": "boolean",
+      "default": false,
+      "description": "Bật hiệu ứng phát quang laser/magma dọc theo các khe nứt địa chất trên mặt bệ."
+    },
+    "fissureColor": {
+      "type": "string",
+      "default": "#00e5ff",
+      "supportsCssVariables": true,
+      "description": "Mã màu phát sáng của rãnh nứt địa chất khi bật emissiveFissures."
+    }
+  }
+}

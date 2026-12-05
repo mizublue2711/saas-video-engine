@@ -1,0 +1,9 @@
+node_modules/
+out/
+.remotion/
+.cache/
+.vite/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
