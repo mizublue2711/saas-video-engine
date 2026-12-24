@@ -1,0 +1,4 @@
+/target/
+*.raw.mp4
+/out/
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "task": "FFRAMES_PILOT_01_HOOK_VECTOR_HUD",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSeconds": 3.0,
+    "durationInFrames": 90
+  },
+  "palette": {
+    "backgroundColor": "#0B0D11",
+    "accentColor": "#00E5FF",
+    "gridLineColor": "rgba(255, 255, 255, 0.05)",
+    "crosshairColor": "rgba(0, 229, 255, 0.15)",
+    "textMutedColor": "rgba(255, 255, 255, 0.60)"
+  },
+  "typography": {
+    "fontFamily": "JetBrains Mono",
+    "fontSource": "assets/fonts/"
+  }
+}

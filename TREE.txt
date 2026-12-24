@@ -1,0 +1,3217 @@
+# ==============================================================================
+# SỔ HỘ KHẨU DỰ ÁN (CANONICAL PROJECT REPO TREE)
+# File này được sinh tự động bởi scripts/generate_repo_tree.py
+# Mọi file/folder được phép tồn tại đều phải có tên trong sổ hộ khẩu này.
+# ==============================================================================
+
+├── notebooklm_export/
+│   ├── public_assets.txt
+│   ├── root.txt
+│   ├── scripts.txt
+│   ├── site-configs_templates.txt
+│   ├── src.txt
+│   ├── src_components.txt
+│   ├── src_config.txt
+│   ├── src_data.txt
+│   ├── src_scenes.txt
+│   ├── src_schemas.txt
+│   └── src_utils.txt
+├── pipelines/
+│   └── fframes/
+│       └── showreel_2026_hud/
+│           ├── .agents/
+│           │   └── skills/
+│           │       └── fframes-video/
+│           │           ├── references/
+│           │           │   ├── 3d.md
+│           │           │   ├── api.md
+│           │           │   ├── audio.md
+│           │           │   ├── captions.md
+│           │           │   └── design.md
+│           │           └── SKILL.md
+│           ├── assets/
+│           │   └── fonts/
+│           │       ├── JetBrainsMono-Bold.ttf
+│           │       ├── JetBrainsMono-Medium.ttf
+│           │       └── JetBrainsMono-Regular.ttf
+│           ├── src/
+│           │   ├── scenes/
+│           │   │   ├── hook_vector_hud.rs
+│           │   │   └── mod.rs
+│           │   └── main.rs
+│           ├── target/
+│           │   ├── release/
+│           │   │   ├── build/
+│           │   │   │   ├── adler2/
+│           │   │   │   │   ├── 6d15c173d6d0d6c3/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-adler2
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-adler2
+│           │   │   │   │   │       ├── lib-adler2.json
+│           │   │   │   │   │       └── output-lib-adler2
+│           │   │   │   │   └── cd2eee60e18ce0c8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-adler2
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-adler2
+│           │   │   │   │           ├── lib-adler2.json
+│           │   │   │   │           └── output-lib-adler2
+│           │   │   │   ├── ahash/
+│           │   │   │   │   ├── 0e9e1c1dc0bc29d6/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-ahash
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-ahash
+│           │   │   │   │   │       ├── lib-ahash.json
+│           │   │   │   │   │       └── output-lib-ahash
+│           │   │   │   │   ├── 2dae4e4ad58ddb4b/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 381fda10b780b0c7/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-ahash
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-ahash
+│           │   │   │   │   │       ├── lib-ahash.json
+│           │   │   │   │   │       └── output-lib-ahash
+│           │   │   │   │   ├── c81b3289f68f2e43/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── fb1bfdd4b8fb93b4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── aligned/
+│           │   │   │   │   └── d08c0fee363eb336/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-aligned
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-aligned
+│           │   │   │   │           ├── lib-aligned.json
+│           │   │   │   │           └── output-lib-aligned
+│           │   │   │   ├── aligned-vec/
+│           │   │   │   │   └── d8972fcd3dc66870/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-aligned_vec
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-aligned_vec
+│           │   │   │   │           ├── lib-aligned_vec.json
+│           │   │   │   │           └── output-lib-aligned_vec
+│           │   │   │   ├── anstream/
+│           │   │   │   │   └── 3692bc5e86b211b7/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-anstream
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-anstream
+│           │   │   │   │           ├── lib-anstream.json
+│           │   │   │   │           └── output-lib-anstream
+│           │   │   │   ├── anstyle/
+│           │   │   │   │   └── a61aac2f5d8a9d3d/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-anstyle
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-anstyle
+│           │   │   │   │           ├── lib-anstyle.json
+│           │   │   │   │           └── output-lib-anstyle
+│           │   │   │   ├── anstyle-parse/
+│           │   │   │   │   └── a5178f0836aa698a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-anstyle_parse
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-anstyle_parse
+│           │   │   │   │           ├── lib-anstyle_parse.json
+│           │   │   │   │           └── output-lib-anstyle_parse
+│           │   │   │   ├── anstyle-query/
+│           │   │   │   │   └── 9a521b0f3afd67db/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-anstyle_query
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-anstyle_query
+│           │   │   │   │           ├── lib-anstyle_query.json
+│           │   │   │   │           └── output-lib-anstyle_query
+│           │   │   │   ├── anyhow/
+│           │   │   │   │   ├── 2a02a41885939e18/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-anyhow
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-anyhow
+│           │   │   │   │   │       ├── lib-anyhow.json
+│           │   │   │   │   │       └── output-lib-anyhow
+│           │   │   │   │   ├── 2e482709ed6cdd0f/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── 2e7240f85dc4d0bf/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── arg_enum_proc_macro/
+│           │   │   │   │   └── 5828ee53a28d4c20/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-arg_enum_proc_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-arg_enum_proc_macro
+│           │   │   │   │           ├── lib-arg_enum_proc_macro.json
+│           │   │   │   │           └── output-lib-arg_enum_proc_macro
+│           │   │   │   ├── arrayref/
+│           │   │   │   │   ├── 349cb5ba0be74c9f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-arrayref
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-arrayref
+│           │   │   │   │   │       ├── lib-arrayref.json
+│           │   │   │   │   │       └── output-lib-arrayref
+│           │   │   │   │   └── dcdc2d911eda39c0/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-arrayref
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-arrayref
+│           │   │   │   │           ├── lib-arrayref.json
+│           │   │   │   │           └── output-lib-arrayref
+│           │   │   │   ├── arrayvec/
+│           │   │   │   │   ├── 1aedde59044c74f6/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-arrayvec
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-arrayvec
+│           │   │   │   │   │       ├── lib-arrayvec.json
+│           │   │   │   │   │       └── output-lib-arrayvec
+│           │   │   │   │   └── 1d37ecea63bbf168/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-arrayvec
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-arrayvec
+│           │   │   │   │           ├── lib-arrayvec.json
+│           │   │   │   │           └── output-lib-arrayvec
+│           │   │   │   ├── as-slice/
+│           │   │   │   │   └── 8d3f3bce55997f89/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-as_slice
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-as_slice
+│           │   │   │   │           ├── lib-as_slice.json
+│           │   │   │   │           └── output-lib-as_slice
+│           │   │   │   ├── autocfg/
+│           │   │   │   │   └── bb2c5d3eff4c1e27/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-autocfg
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-autocfg
+│           │   │   │   │           ├── lib-autocfg.json
+│           │   │   │   │           └── output-lib-autocfg
+│           │   │   │   ├── av-scenechange/
+│           │   │   │   │   ├── 13199f3a51443f40/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 4b1af1829b434556/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   └── d76db1d70909aad3/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-av_scenechange
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-av_scenechange
+│           │   │   │   │           ├── lib-av_scenechange.json
+│           │   │   │   │           └── output-lib-av_scenechange
+│           │   │   │   ├── av1-grain/
+│           │   │   │   │   └── e5caba85b03540c2/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-av1_grain
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-av1_grain
+│           │   │   │   │           ├── lib-av1_grain.json
+│           │   │   │   │           └── output-lib-av1_grain
+│           │   │   │   ├── avif-serialize/
+│           │   │   │   │   └── fc556dd6f54a836b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-avif_serialize
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-avif_serialize
+│           │   │   │   │           ├── lib-avif_serialize.json
+│           │   │   │   │           └── output-lib-avif_serialize
+│           │   │   │   ├── base64/
+│           │   │   │   │   ├── a1c07489cf1e2857/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-base64
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-base64
+│           │   │   │   │   │       ├── lib-base64.json
+│           │   │   │   │   │       └── output-lib-base64
+│           │   │   │   │   └── ce16672b45fbf25c/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-base64
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-base64
+│           │   │   │   │           ├── lib-base64.json
+│           │   │   │   │           └── output-lib-base64
+│           │   │   │   ├── bindgen/
+│           │   │   │   │   ├── 381ce99ad92e2a3f/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 527e7564962c1004/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bindgen
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bindgen
+│           │   │   │   │   │       ├── lib-bindgen.json
+│           │   │   │   │   │       └── output-lib-bindgen
+│           │   │   │   │   └── bf747ce7b318ecab/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── bit_field/
+│           │   │   │   │   └── c71812ef0cbe16d3/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bit_field
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bit_field
+│           │   │   │   │           ├── lib-bit_field.json
+│           │   │   │   │           └── output-lib-bit_field
+│           │   │   │   ├── bitflags/
+│           │   │   │   │   ├── 79a7fd6a8724c804/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bitflags
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bitflags
+│           │   │   │   │   │       ├── lib-bitflags.json
+│           │   │   │   │   │       └── output-lib-bitflags
+│           │   │   │   │   ├── 820ebc09cd701cc5/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bitflags
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bitflags
+│           │   │   │   │   │       ├── lib-bitflags.json
+│           │   │   │   │   │       └── output-lib-bitflags
+│           │   │   │   │   ├── d09bb06429513001/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bitflags
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bitflags
+│           │   │   │   │   │       ├── lib-bitflags.json
+│           │   │   │   │   │       └── output-lib-bitflags
+│           │   │   │   │   └── fe39c0c3c5976ef8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bitflags
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bitflags
+│           │   │   │   │           ├── lib-bitflags.json
+│           │   │   │   │           └── output-lib-bitflags
+│           │   │   │   ├── bitstream-io/
+│           │   │   │   │   └── 5687f7e69473ed18/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bitstream_io
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bitstream_io
+│           │   │   │   │           ├── lib-bitstream_io.json
+│           │   │   │   │           └── output-lib-bitstream_io
+│           │   │   │   ├── built/
+│           │   │   │   │   └── 224c86a53cc28da4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-built
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-built
+│           │   │   │   │           ├── lib-built.json
+│           │   │   │   │           └── output-lib-built
+│           │   │   │   ├── bytecount/
+│           │   │   │   │   ├── 439a9136ca8af4db/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bytecount
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bytecount
+│           │   │   │   │   │       ├── lib-bytecount.json
+│           │   │   │   │   │       └── output-lib-bytecount
+│           │   │   │   │   └── 88af27d50d9fbce5/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bytecount
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bytecount
+│           │   │   │   │           ├── lib-bytecount.json
+│           │   │   │   │           └── output-lib-bytecount
+│           │   │   │   ├── bytemuck/
+│           │   │   │   │   ├── 6d2846b69088ff98/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-bytemuck
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-bytemuck
+│           │   │   │   │   │       ├── lib-bytemuck.json
+│           │   │   │   │   │       └── output-lib-bytemuck
+│           │   │   │   │   └── 6d6d07da7c470a3d/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bytemuck
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bytemuck
+│           │   │   │   │           ├── lib-bytemuck.json
+│           │   │   │   │           └── output-lib-bytemuck
+│           │   │   │   ├── bytemuck_derive/
+│           │   │   │   │   └── 1bdedc3f67751b7b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-bytemuck_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-bytemuck_derive
+│           │   │   │   │           ├── lib-bytemuck_derive.json
+│           │   │   │   │           └── output-lib-bytemuck_derive
+│           │   │   │   ├── byteorder-lite/
+│           │   │   │   │   ├── 2fd981bf49016ef3/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-byteorder_lite
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-byteorder_lite
+│           │   │   │   │   │       ├── lib-byteorder_lite.json
+│           │   │   │   │   │       └── output-lib-byteorder_lite
+│           │   │   │   │   └── abebd41440935b83/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-byteorder_lite
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-byteorder_lite
+│           │   │   │   │           ├── lib-byteorder_lite.json
+│           │   │   │   │           └── output-lib-byteorder_lite
+│           │   │   │   ├── cc/
+│           │   │   │   │   └── 02b4055be51107da/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-cc
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-cc
+│           │   │   │   │           ├── lib-cc.json
+│           │   │   │   │           └── output-lib-cc
+│           │   │   │   ├── cexpr/
+│           │   │   │   │   └── fd53d87326fae73c/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-cexpr
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-cexpr
+│           │   │   │   │           ├── lib-cexpr.json
+│           │   │   │   │           └── output-lib-cexpr
+│           │   │   │   ├── cfg-if/
+│           │   │   │   │   ├── 3e59a53907c1a043/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-cfg_if
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-cfg_if
+│           │   │   │   │   │       ├── lib-cfg_if.json
+│           │   │   │   │   │       └── output-lib-cfg_if
+│           │   │   │   │   └── fd27af6a9a038f6f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-cfg_if
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-cfg_if
+│           │   │   │   │           ├── lib-cfg_if.json
+│           │   │   │   │           └── output-lib-cfg_if
+│           │   │   │   ├── clang-sys/
+│           │   │   │   │   ├── 5b304c630f3174b9/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── a86cac06707579fe/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── ea5f85b19f816d46/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-clang_sys
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-clang_sys
+│           │   │   │   │           ├── lib-clang_sys.json
+│           │   │   │   │           └── output-lib-clang_sys
+│           │   │   │   ├── clap/
+│           │   │   │   │   └── 97ff2e0f44795100/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-clap
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-clap
+│           │   │   │   │           ├── lib-clap.json
+│           │   │   │   │           └── output-lib-clap
+│           │   │   │   ├── clap_builder/
+│           │   │   │   │   └── 2c70453bca884d9c/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-clap_builder
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-clap_builder
+│           │   │   │   │           ├── lib-clap_builder.json
+│           │   │   │   │           └── output-lib-clap_builder
+│           │   │   │   ├── clap_derive/
+│           │   │   │   │   └── b61ede6f19054e50/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-clap_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-clap_derive
+│           │   │   │   │           ├── lib-clap_derive.json
+│           │   │   │   │           └── output-lib-clap_derive
+│           │   │   │   ├── clap_lex/
+│           │   │   │   │   └── 53f1a50cf20af30b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-clap_lex
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-clap_lex
+│           │   │   │   │           ├── lib-clap_lex.json
+│           │   │   │   │           └── output-lib-clap_lex
+│           │   │   │   ├── color_quant/
+│           │   │   │   │   └── 208c5d4e0e91a261/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-color_quant
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-color_quant
+│           │   │   │   │           ├── lib-color_quant.json
+│           │   │   │   │           └── output-lib-color_quant
+│           │   │   │   ├── colorchoice/
+│           │   │   │   │   └── d06356df1bb89474/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-colorchoice
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-colorchoice
+│           │   │   │   │           ├── lib-colorchoice.json
+│           │   │   │   │           └── output-lib-colorchoice
+│           │   │   │   ├── colored/
+│           │   │   │   │   └── 4f1c7c53b59585cd/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-colored
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-colored
+│           │   │   │   │           ├── lib-colored.json
+│           │   │   │   │           └── output-lib-colored
+│           │   │   │   ├── console/
+│           │   │   │   │   └── 593404e240043c73/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-console
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-console
+│           │   │   │   │           ├── lib-console.json
+│           │   │   │   │           └── output-lib-console
+│           │   │   │   ├── const_panic/
+│           │   │   │   │   └── 2597b378d8660362/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-const_panic
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-const_panic
+│           │   │   │   │           ├── lib-const_panic.json
+│           │   │   │   │           └── output-lib-const_panic
+│           │   │   │   ├── core_maths/
+│           │   │   │   │   ├── 412388647f7e388c/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-core_maths
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-core_maths
+│           │   │   │   │   │       ├── lib-core_maths.json
+│           │   │   │   │   │       └── output-lib-core_maths
+│           │   │   │   │   └── 6e5ecb6b5ae5bfaf/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-core_maths
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-core_maths
+│           │   │   │   │           ├── lib-core_maths.json
+│           │   │   │   │           └── output-lib-core_maths
+│           │   │   │   ├── crc32fast/
+│           │   │   │   │   ├── 0963af64ad79fd33/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-crc32fast
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-crc32fast
+│           │   │   │   │   │       ├── lib-crc32fast.json
+│           │   │   │   │   │       └── output-lib-crc32fast
+│           │   │   │   │   ├── 51b49449432ed08b/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-crc32fast
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-crc32fast
+│           │   │   │   │   │       ├── lib-crc32fast.json
+│           │   │   │   │   │       └── output-lib-crc32fast
+│           │   │   │   │   ├── 835bf718309d5a05/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── b9d0c8591cbb33f4/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── e441cd9e6b9ca514/
+│           │   │   │   │       ├── fingerprint/
+│           │   │   │   │       │   ├── run-build-script-build-script-build
+│           │   │   │   │       │   └── run-build-script-build-script-build.json
+│           │   │   │   │       └── run/
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── root-output
+│           │   │   │   │           ├── stderr
+│           │   │   │   │           └── stdout
+│           │   │   │   ├── crossbeam-deque/
+│           │   │   │   │   ├── 13460a615a02581f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 251682b60d4a537d/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── 52d009af784b9d49/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-crossbeam_deque
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-crossbeam_deque
+│           │   │   │   │           ├── lib-crossbeam_deque.json
+│           │   │   │   │           └── output-lib-crossbeam_deque
+│           │   │   │   ├── crossbeam-epoch/
+│           │   │   │   │   ├── 0f039dff74860683/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 56d3ed26232bb949/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   └── ba4205b97fec0044/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-crossbeam_epoch
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-crossbeam_epoch
+│           │   │   │   │           ├── lib-crossbeam_epoch.json
+│           │   │   │   │           └── output-lib-crossbeam_epoch
+│           │   │   │   ├── crossbeam-utils/
+│           │   │   │   │   ├── 4badbd208343bc55/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-crossbeam_utils
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-crossbeam_utils
+│           │   │   │   │   │       ├── lib-crossbeam_utils.json
+│           │   │   │   │   │       └── output-lib-crossbeam_utils
+│           │   │   │   │   ├── b5673cd24d561bba/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── ce5ca6bc4447e279/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── either/
+│           │   │   │   │   ├── 3fc1f279060e52a8/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-either
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-either
+│           │   │   │   │   │       ├── lib-either.json
+│           │   │   │   │   │       └── output-lib-either
+│           │   │   │   │   └── 4d65220260344c52/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-either
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-either
+│           │   │   │   │           ├── lib-either.json
+│           │   │   │   │           └── output-lib-either
+│           │   │   │   ├── either_n/
+│           │   │   │   │   └── 9943942abe7e13ad/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-either_n
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-either_n
+│           │   │   │   │           ├── lib-either_n.json
+│           │   │   │   │           └── output-lib-either_n
+│           │   │   │   ├── equator/
+│           │   │   │   │   └── ea94418bb9a9f62e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-equator
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-equator
+│           │   │   │   │           ├── lib-equator.json
+│           │   │   │   │           └── output-lib-equator
+│           │   │   │   ├── equator-macro/
+│           │   │   │   │   └── 1c90c3a65675e649/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-equator_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-equator_macro
+│           │   │   │   │           ├── lib-equator_macro.json
+│           │   │   │   │           └── output-lib-equator_macro
+│           │   │   │   ├── equivalent/
+│           │   │   │   │   └── e105aa84b77a1411/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-equivalent
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-equivalent
+│           │   │   │   │           ├── lib-equivalent.json
+│           │   │   │   │           └── output-lib-equivalent
+│           │   │   │   ├── exr/
+│           │   │   │   │   └── d5a555a1d9dbb1df/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-exr
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-exr
+│           │   │   │   │           ├── lib-exr.json
+│           │   │   │   │           └── output-lib-exr
+│           │   │   │   ├── fax/
+│           │   │   │   │   └── e2295c16b6763d84/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fax
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fax
+│           │   │   │   │           ├── lib-fax.json
+│           │   │   │   │           └── output-lib-fax
+│           │   │   │   ├── fdeflate/
+│           │   │   │   │   ├── 54d1166b3650927b/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-fdeflate
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-fdeflate
+│           │   │   │   │   │       ├── lib-fdeflate.json
+│           │   │   │   │   │       └── output-lib-fdeflate
+│           │   │   │   │   └── 9e48ac32f8035d93/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fdeflate
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fdeflate
+│           │   │   │   │           ├── lib-fdeflate.json
+│           │   │   │   │           └── output-lib-fdeflate
+│           │   │   │   ├── ffmpeg-sys-fframes/
+│           │   │   │   │   ├── 059801cd680ba448/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-ffmpeg_sys_fframes
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-ffmpeg_sys_fframes
+│           │   │   │   │   │       ├── lib-ffmpeg_sys_fframes.json
+│           │   │   │   │   │       └── output-lib-ffmpeg_sys_fframes
+│           │   │   │   │   ├── 2ff55a5df64fd1f0/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 857e5340568c9920/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 92d8233b4660bf6c/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 94129c1a85301ba4/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-ffmpeg_sys_fframes
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-ffmpeg_sys_fframes
+│           │   │   │   │   │       ├── lib-ffmpeg_sys_fframes.json
+│           │   │   │   │   │       └── output-lib-ffmpeg_sys_fframes
+│           │   │   │   │   └── c0b94b5a0de04401/
+│           │   │   │   │       ├── fingerprint/
+│           │   │   │   │       │   ├── run-build-script-build-script-build
+│           │   │   │   │       │   └── run-build-script-build-script-build.json
+│           │   │   │   │       └── run/
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── root-output
+│           │   │   │   │           ├── stderr
+│           │   │   │   │           └── stdout
+│           │   │   │   ├── fframes/
+│           │   │   │   │   ├── 0acd8ece11e04396/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 61987406cde62ab1/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 704893a72473b061/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── a25e2782bc99440b/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── a34217d3a7c467e8/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-fframes
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-fframes
+│           │   │   │   │   │       ├── lib-fframes.json
+│           │   │   │   │   │       └── output-lib-fframes
+│           │   │   │   │   └── c13592f324aed495/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fframes
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fframes
+│           │   │   │   │           ├── lib-fframes.json
+│           │   │   │   │           └── output-lib-fframes
+│           │   │   │   ├── fframes-media/
+│           │   │   │   │   ├── 39f99093d2223cfc/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-fframes_media
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-fframes_media
+│           │   │   │   │   │       ├── lib-fframes_media.json
+│           │   │   │   │   │       └── output-lib-fframes_media
+│           │   │   │   │   └── f771976b9483a7a4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fframes_media
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fframes_media
+│           │   │   │   │           ├── lib-fframes_media.json
+│           │   │   │   │           └── output-lib-fframes_media
+│           │   │   │   ├── fframes-media-dir-macro/
+│           │   │   │   │   └── 5a326e44190c393b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fframes_media_dir_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fframes_media_dir_macro
+│           │   │   │   │           ├── lib-fframes_media_dir_macro.json
+│           │   │   │   │           └── output-lib-fframes_media_dir_macro
+│           │   │   │   ├── find-msvc-tools/
+│           │   │   │   │   └── 533928df557a9b8e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-find_msvc_tools
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-find_msvc_tools
+│           │   │   │   │           ├── lib-find_msvc_tools.json
+│           │   │   │   │           └── output-lib-find_msvc_tools
+│           │   │   │   ├── flate2/
+│           │   │   │   │   ├── 32c15d769a695bdd/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-flate2
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-flate2
+│           │   │   │   │   │       ├── lib-flate2.json
+│           │   │   │   │   │       └── output-lib-flate2
+│           │   │   │   │   └── ec741df8c55e96fb/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-flate2
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-flate2
+│           │   │   │   │           ├── lib-flate2.json
+│           │   │   │   │           └── output-lib-flate2
+│           │   │   │   ├── float-cmp/
+│           │   │   │   │   ├── 4668a3e699665332/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-float_cmp
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-float_cmp
+│           │   │   │   │   │       ├── lib-float_cmp.json
+│           │   │   │   │   │       └── output-lib-float_cmp
+│           │   │   │   │   └── cdf633e7941c4d89/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-float_cmp
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-float_cmp
+│           │   │   │   │           ├── lib-float_cmp.json
+│           │   │   │   │           └── output-lib-float_cmp
+│           │   │   │   ├── foldhash/
+│           │   │   │   │   ├── 67e80ade57cdcee7/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-foldhash
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-foldhash
+│           │   │   │   │   │       ├── lib-foldhash.json
+│           │   │   │   │   │       └── output-lib-foldhash
+│           │   │   │   │   └── 74accbb4fac22552/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-foldhash
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-foldhash
+│           │   │   │   │           ├── lib-foldhash.json
+│           │   │   │   │           └── output-lib-foldhash
+│           │   │   │   ├── fontdb/
+│           │   │   │   │   ├── a71ae33ff5c1266f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-fontdb
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-fontdb
+│           │   │   │   │   │       ├── lib-fontdb.json
+│           │   │   │   │   │       └── output-lib-fontdb
+│           │   │   │   │   └── d9510246008ec3a1/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-fontdb
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-fontdb
+│           │   │   │   │           ├── lib-fontdb.json
+│           │   │   │   │           └── output-lib-fontdb
+│           │   │   │   ├── futures/
+│           │   │   │   │   └── 6529296caaf51514/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures
+│           │   │   │   │           ├── lib-futures.json
+│           │   │   │   │           └── output-lib-futures
+│           │   │   │   ├── futures-channel/
+│           │   │   │   │   └── 25ae2bcdccd60117/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_channel
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_channel
+│           │   │   │   │           ├── lib-futures_channel.json
+│           │   │   │   │           └── output-lib-futures_channel
+│           │   │   │   ├── futures-core/
+│           │   │   │   │   └── 58c855e80d303c9f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_core
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_core
+│           │   │   │   │           ├── lib-futures_core.json
+│           │   │   │   │           └── output-lib-futures_core
+│           │   │   │   ├── futures-executor/
+│           │   │   │   │   └── ccd394315086bb00/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_executor
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_executor
+│           │   │   │   │           ├── lib-futures_executor.json
+│           │   │   │   │           └── output-lib-futures_executor
+│           │   │   │   ├── futures-io/
+│           │   │   │   │   └── 2b61ad68f7c7238e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_io
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_io
+│           │   │   │   │           ├── lib-futures_io.json
+│           │   │   │   │           └── output-lib-futures_io
+│           │   │   │   ├── futures-macro/
+│           │   │   │   │   └── afc7f741b261b866/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_macro
+│           │   │   │   │           ├── lib-futures_macro.json
+│           │   │   │   │           └── output-lib-futures_macro
+│           │   │   │   ├── futures-sink/
+│           │   │   │   │   └── cccad2f7bd01745d/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_sink
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_sink
+│           │   │   │   │           ├── lib-futures_sink.json
+│           │   │   │   │           └── output-lib-futures_sink
+│           │   │   │   ├── futures-task/
+│           │   │   │   │   └── ec57d43870b41c74/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_task
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_task
+│           │   │   │   │           ├── lib-futures_task.json
+│           │   │   │   │           └── output-lib-futures_task
+│           │   │   │   ├── futures-util/
+│           │   │   │   │   └── ce84c202ecb21ab4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-futures_util
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-futures_util
+│           │   │   │   │           ├── lib-futures_util.json
+│           │   │   │   │           └── output-lib-futures_util
+│           │   │   │   ├── getrandom/
+│           │   │   │   │   ├── 4edb663bfedc0aa3/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-getrandom
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-getrandom
+│           │   │   │   │   │       ├── lib-getrandom.json
+│           │   │   │   │   │       └── output-lib-getrandom
+│           │   │   │   │   ├── 73072b0f96578570/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── a73095093b531661/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── aeeab3f15fc813a3/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── de8c8750feba3ae8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-getrandom
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-getrandom
+│           │   │   │   │           ├── lib-getrandom.json
+│           │   │   │   │           └── output-lib-getrandom
+│           │   │   │   ├── gif/
+│           │   │   │   │   ├── d4fefb823ac1d86a/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-gif
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-gif
+│           │   │   │   │   │       ├── lib-gif.json
+│           │   │   │   │   │       └── output-lib-gif
+│           │   │   │   │   └── f0d4edd78a287000/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-gif
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-gif
+│           │   │   │   │           ├── lib-gif.json
+│           │   │   │   │           └── output-lib-gif
+│           │   │   │   ├── glob/
+│           │   │   │   │   └── 879b41faedafe400/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-glob
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-glob
+│           │   │   │   │           ├── lib-glob.json
+│           │   │   │   │           └── output-lib-glob
+│           │   │   │   ├── half/
+│           │   │   │   │   └── 8a29d97abf459410/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-half
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-half
+│           │   │   │   │           ├── lib-half.json
+│           │   │   │   │           └── output-lib-half
+│           │   │   │   ├── hashbrown/
+│           │   │   │   │   ├── 1283a79bc50bee6e/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-hashbrown
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-hashbrown
+│           │   │   │   │   │       ├── lib-hashbrown.json
+│           │   │   │   │   │       └── output-lib-hashbrown
+│           │   │   │   │   └── 349fda5eb81a255b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-hashbrown
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-hashbrown
+│           │   │   │   │           ├── lib-hashbrown.json
+│           │   │   │   │           └── output-lib-hashbrown
+│           │   │   │   ├── heck/
+│           │   │   │   │   └── cf4300b538db50db/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-heck
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-heck
+│           │   │   │   │           ├── lib-heck.json
+│           │   │   │   │           └── output-lib-heck
+│           │   │   │   ├── image/
+│           │   │   │   │   ├── 40eb14a988e21ac9/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-image
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-image
+│           │   │   │   │   │       ├── lib-image.json
+│           │   │   │   │   │       └── output-lib-image
+│           │   │   │   │   └── 7f39d140beb4c2b3/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-image
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-image
+│           │   │   │   │           ├── lib-image.json
+│           │   │   │   │           └── output-lib-image
+│           │   │   │   ├── image-webp/
+│           │   │   │   │   └── cf11541060511bcd/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-image_webp
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-image_webp
+│           │   │   │   │           ├── lib-image_webp.json
+│           │   │   │   │           └── output-lib-image_webp
+│           │   │   │   ├── imgref/
+│           │   │   │   │   └── d499caa1cf134198/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-imgref
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-imgref
+│           │   │   │   │           ├── lib-imgref.json
+│           │   │   │   │           └── output-lib-imgref
+│           │   │   │   ├── indexmap/
+│           │   │   │   │   └── 266faaa83c149154/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-indexmap
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-indexmap
+│           │   │   │   │           ├── lib-indexmap.json
+│           │   │   │   │           └── output-lib-indexmap
+│           │   │   │   ├── indicatif/
+│           │   │   │   │   └── 4c8be7f3bd5a372f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-indicatif
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-indicatif
+│           │   │   │   │           ├── lib-indicatif.json
+│           │   │   │   │           └── output-lib-indicatif
+│           │   │   │   ├── is_terminal_polyfill/
+│           │   │   │   │   └── 6f0522853a95a158/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-is_terminal_polyfill
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-is_terminal_polyfill
+│           │   │   │   │           ├── lib-is_terminal_polyfill.json
+│           │   │   │   │           └── output-lib-is_terminal_polyfill
+│           │   │   │   ├── itertools/
+│           │   │   │   │   ├── 4fefe7a948940ec1/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-itertools
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-itertools
+│           │   │   │   │   │       ├── lib-itertools.json
+│           │   │   │   │   │       └── output-lib-itertools
+│           │   │   │   │   └── ecd6a9b422693167/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-itertools
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-itertools
+│           │   │   │   │           ├── lib-itertools.json
+│           │   │   │   │           └── output-lib-itertools
+│           │   │   │   ├── itoa/
+│           │   │   │   │   ├── 44038ca13e27ee48/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-itoa
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-itoa
+│           │   │   │   │   │       ├── lib-itoa.json
+│           │   │   │   │   │       └── output-lib-itoa
+│           │   │   │   │   └── 85c083dd628a6528/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-itoa
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-itoa
+│           │   │   │   │           ├── lib-itoa.json
+│           │   │   │   │           └── output-lib-itoa
+│           │   │   │   ├── jpeg-decoder/
+│           │   │   │   │   └── ae6abef3fd6f9d6e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-jpeg_decoder
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-jpeg_decoder
+│           │   │   │   │           ├── lib-jpeg_decoder.json
+│           │   │   │   │           └── output-lib-jpeg_decoder
+│           │   │   │   ├── kamadak-exif/
+│           │   │   │   │   └── 87b144640e6806e6/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-exif
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-exif
+│           │   │   │   │           ├── lib-exif.json
+│           │   │   │   │           └── output-lib-exif
+│           │   │   │   ├── konst/
+│           │   │   │   │   └── 288666985ef36a06/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-konst
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-konst
+│           │   │   │   │           ├── lib-konst.json
+│           │   │   │   │           └── output-lib-konst
+│           │   │   │   ├── konst_kernel/
+│           │   │   │   │   └── fe140ae893028f7a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-konst_kernel
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-konst_kernel
+│           │   │   │   │           ├── lib-konst_kernel.json
+│           │   │   │   │           └── output-lib-konst_kernel
+│           │   │   │   ├── konst_proc_macros/
+│           │   │   │   │   └── 97bce8ebeb7fa1ea/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-konst_proc_macros
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-konst_proc_macros
+│           │   │   │   │           ├── lib-konst_proc_macros.json
+│           │   │   │   │           └── output-lib-konst_proc_macros
+│           │   │   │   ├── kurbo/
+│           │   │   │   │   ├── 54cd82485c9de08e/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-kurbo
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-kurbo
+│           │   │   │   │   │       ├── lib-kurbo.json
+│           │   │   │   │   │       └── output-lib-kurbo
+│           │   │   │   │   └── ad9815130ff97fb8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-kurbo
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-kurbo
+│           │   │   │   │           ├── lib-kurbo.json
+│           │   │   │   │           └── output-lib-kurbo
+│           │   │   │   ├── lazy_static/
+│           │   │   │   │   ├── 7a71d7711d657b6f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-lazy_static
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-lazy_static
+│           │   │   │   │   │       ├── lib-lazy_static.json
+│           │   │   │   │   │       └── output-lib-lazy_static
+│           │   │   │   │   └── e56a64d8b35e7a8a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-lazy_static
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-lazy_static
+│           │   │   │   │           ├── lib-lazy_static.json
+│           │   │   │   │           └── output-lib-lazy_static
+│           │   │   │   ├── lebe/
+│           │   │   │   │   └── b71c4e73214c20d5/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-lebe
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-lebe
+│           │   │   │   │           ├── lib-lebe.json
+│           │   │   │   │           └── output-lib-lebe
+│           │   │   │   ├── libc/
+│           │   │   │   │   ├── 1c649fba009b47e7/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 410080503b795fa1/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-libc
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-libc
+│           │   │   │   │   │       ├── lib-libc.json
+│           │   │   │   │   │       └── output-lib-libc
+│           │   │   │   │   ├── 5708e63c7b55772c/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 86a367174e861410/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-libc
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-libc
+│           │   │   │   │   │       ├── lib-libc.json
+│           │   │   │   │   │       └── output-lib-libc
+│           │   │   │   │   └── f9f96991933e8737/
+│           │   │   │   │       ├── fingerprint/
+│           │   │   │   │       │   ├── run-build-script-build-script-build
+│           │   │   │   │       │   └── run-build-script-build-script-build.json
+│           │   │   │   │       └── run/
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── root-output
+│           │   │   │   │           ├── stderr
+│           │   │   │   │           └── stdout
+│           │   │   │   ├── libloading/
+│           │   │   │   │   └── ade65290cb33c021/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-libloading
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-libloading
+│           │   │   │   │           ├── lib-libloading.json
+│           │   │   │   │           └── output-lib-libloading
+│           │   │   │   ├── libm/
+│           │   │   │   │   ├── 20a143975ebea386/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-libm
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-libm
+│           │   │   │   │   │       ├── lib-libm.json
+│           │   │   │   │   │       └── output-lib-libm
+│           │   │   │   │   ├── 3e54e90e1932f114/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 5dd0385dcc50f531/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-libm
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-libm
+│           │   │   │   │   │       ├── lib-libm.json
+│           │   │   │   │   │       └── output-lib-libm
+│           │   │   │   │   ├── 5ebefadb29d2c702/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── d28237ab1333175b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── lock_api/
+│           │   │   │   │   └── d6a5cc1cf97d32e0/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-lock_api
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-lock_api
+│           │   │   │   │           ├── lib-lock_api.json
+│           │   │   │   │           └── output-lib-lock_api
+│           │   │   │   ├── log/
+│           │   │   │   │   ├── 225ab053a491285b/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-log
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-log
+│           │   │   │   │   │       ├── lib-log.json
+│           │   │   │   │   │       └── output-lib-log
+│           │   │   │   │   └── 25118de522d6654f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-log
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-log
+│           │   │   │   │           ├── lib-log.json
+│           │   │   │   │           └── output-lib-log
+│           │   │   │   ├── loop9/
+│           │   │   │   │   └── f14344720745c8ad/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-loop9
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-loop9
+│           │   │   │   │           ├── lib-loop9.json
+│           │   │   │   │           └── output-lib-loop9
+│           │   │   │   ├── lru/
+│           │   │   │   │   ├── 3165e379c22ca352/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-lru
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-lru
+│           │   │   │   │   │       ├── lib-lru.json
+│           │   │   │   │   │       └── output-lib-lru
+│           │   │   │   │   └── 5bd061d4c51f9b2b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-lru
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-lru
+│           │   │   │   │           ├── lib-lru.json
+│           │   │   │   │           └── output-lib-lru
+│           │   │   │   ├── maybe-rayon/
+│           │   │   │   │   └── 9410b180f26d5745/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-maybe_rayon
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-maybe_rayon
+│           │   │   │   │           ├── lib-maybe_rayon.json
+│           │   │   │   │           └── output-lib-maybe_rayon
+│           │   │   │   ├── memchr/
+│           │   │   │   │   ├── 1a9ffc7c0ce67c11/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-memchr
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-memchr
+│           │   │   │   │   │       ├── lib-memchr.json
+│           │   │   │   │   │       └── output-lib-memchr
+│           │   │   │   │   └── b1ff1381b3877655/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-memchr
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-memchr
+│           │   │   │   │           ├── lib-memchr.json
+│           │   │   │   │           └── output-lib-memchr
+│           │   │   │   ├── memmap2/
+│           │   │   │   │   ├── 5e6713e7d129c4ab/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-memmap2
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-memmap2
+│           │   │   │   │   │       ├── lib-memmap2.json
+│           │   │   │   │   │       └── output-lib-memmap2
+│           │   │   │   │   └── cf5be726071fb574/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-memmap2
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-memmap2
+│           │   │   │   │           ├── lib-memmap2.json
+│           │   │   │   │           └── output-lib-memmap2
+│           │   │   │   ├── microfft/
+│           │   │   │   │   └── 6a85dcb7cc5cf2a8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-microfft
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-microfft
+│           │   │   │   │           ├── lib-microfft.json
+│           │   │   │   │           └── output-lib-microfft
+│           │   │   │   ├── minimal-lexical/
+│           │   │   │   │   ├── fa6a9b2af35324a3/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-minimal_lexical
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-minimal_lexical
+│           │   │   │   │   │       ├── lib-minimal_lexical.json
+│           │   │   │   │   │       └── output-lib-minimal_lexical
+│           │   │   │   │   └── ff3104ce74ee442b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-minimal_lexical
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-minimal_lexical
+│           │   │   │   │           ├── lib-minimal_lexical.json
+│           │   │   │   │           └── output-lib-minimal_lexical
+│           │   │   │   ├── miniz_oxide/
+│           │   │   │   │   ├── 28e1919c9dd987e3/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-miniz_oxide
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-miniz_oxide
+│           │   │   │   │   │       ├── lib-miniz_oxide.json
+│           │   │   │   │   │       └── output-lib-miniz_oxide
+│           │   │   │   │   ├── 7723e368124b7b45/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-miniz_oxide
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-miniz_oxide
+│           │   │   │   │   │       ├── lib-miniz_oxide.json
+│           │   │   │   │   │       └── output-lib-miniz_oxide
+│           │   │   │   │   ├── 8685c4160c39fd68/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-miniz_oxide
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-miniz_oxide
+│           │   │   │   │   │       ├── lib-miniz_oxide.json
+│           │   │   │   │   │       └── output-lib-miniz_oxide
+│           │   │   │   │   └── bc3bc7eda0125c7d/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-miniz_oxide
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-miniz_oxide
+│           │   │   │   │           ├── lib-miniz_oxide.json
+│           │   │   │   │           └── output-lib-miniz_oxide
+│           │   │   │   ├── moxcms/
+│           │   │   │   │   ├── 12d8bba438122bd1/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-moxcms
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-moxcms
+│           │   │   │   │   │       ├── lib-moxcms.json
+│           │   │   │   │   │       └── output-lib-moxcms
+│           │   │   │   │   └── 96d5fa310fac568f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-moxcms
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-moxcms
+│           │   │   │   │           ├── lib-moxcms.json
+│           │   │   │   │           └── output-lib-moxcms
+│           │   │   │   ├── mutate_once/
+│           │   │   │   │   └── 724aa9e7f26de7b7/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-mutate_once
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-mutate_once
+│           │   │   │   │           ├── lib-mutate_once.json
+│           │   │   │   │           └── output-lib-mutate_once
+│           │   │   │   ├── new_debug_unreachable/
+│           │   │   │   │   └── 24b87b2b0126828c/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-debug_unreachable
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-debug_unreachable
+│           │   │   │   │           ├── lib-debug_unreachable.json
+│           │   │   │   │           └── output-lib-debug_unreachable
+│           │   │   │   ├── no_std_io2/
+│           │   │   │   │   └── d50c3938aa835525/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-no_std_io2
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-no_std_io2
+│           │   │   │   │           ├── lib-no_std_io2.json
+│           │   │   │   │           └── output-lib-no_std_io2
+│           │   │   │   ├── nom/
+│           │   │   │   │   ├── 064ee6637ef88a38/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-nom
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-nom
+│           │   │   │   │   │       ├── lib-nom.json
+│           │   │   │   │   │       └── output-lib-nom
+│           │   │   │   │   ├── 227cc74fe23cfb52/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-nom
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-nom
+│           │   │   │   │   │       ├── lib-nom.json
+│           │   │   │   │   │       └── output-lib-nom
+│           │   │   │   │   └── 3e13e208c3377b96/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-nom
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-nom
+│           │   │   │   │           ├── lib-nom.json
+│           │   │   │   │           └── output-lib-nom
+│           │   │   │   ├── nom_locate/
+│           │   │   │   │   ├── 2cdd735f8d99c0d6/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-nom_locate
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-nom_locate
+│           │   │   │   │   │       ├── lib-nom_locate.json
+│           │   │   │   │   │       └── output-lib-nom_locate
+│           │   │   │   │   └── 3748441ede57164e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-nom_locate
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-nom_locate
+│           │   │   │   │           ├── lib-nom_locate.json
+│           │   │   │   │           └── output-lib-nom_locate
+│           │   │   │   ├── noop_proc_macro/
+│           │   │   │   │   └── feaa5a1ebb710e15/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-noop_proc_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-noop_proc_macro
+│           │   │   │   │           ├── lib-noop_proc_macro.json
+│           │   │   │   │           └── output-lib-noop_proc_macro
+│           │   │   │   ├── num/
+│           │   │   │   │   └── af8fef4360317bc0/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num
+│           │   │   │   │           ├── lib-num.json
+│           │   │   │   │           └── output-lib-num
+│           │   │   │   ├── num-bigint/
+│           │   │   │   │   └── df0dc358ec1c659e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_bigint
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_bigint
+│           │   │   │   │           ├── lib-num_bigint.json
+│           │   │   │   │           └── output-lib-num_bigint
+│           │   │   │   ├── num-complex/
+│           │   │   │   │   └── da1a033e836cf13e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_complex
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_complex
+│           │   │   │   │           ├── lib-num_complex.json
+│           │   │   │   │           └── output-lib-num_complex
+│           │   │   │   ├── num-derive/
+│           │   │   │   │   └── 9e0a623cf072a72e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_derive
+│           │   │   │   │           ├── lib-num_derive.json
+│           │   │   │   │           └── output-lib-num_derive
+│           │   │   │   ├── num-integer/
+│           │   │   │   │   └── 078618337812b4aa/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_integer
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_integer
+│           │   │   │   │           ├── lib-num_integer.json
+│           │   │   │   │           └── output-lib-num_integer
+│           │   │   │   ├── num-iter/
+│           │   │   │   │   └── 1bf6b18641589263/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_iter
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_iter
+│           │   │   │   │           ├── lib-num_iter.json
+│           │   │   │   │           └── output-lib-num_iter
+│           │   │   │   ├── num-rational/
+│           │   │   │   │   └── 0d74f132319ed462/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_rational
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_rational
+│           │   │   │   │           ├── lib-num_rational.json
+│           │   │   │   │           └── output-lib-num_rational
+│           │   │   │   ├── num-traits/
+│           │   │   │   │   ├── 6748834797aa67dc/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 6feccea4f5a665ad/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 8a4b4523be4c8f6a/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── c3c5d2ca6347d71d/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-num_traits
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-num_traits
+│           │   │   │   │   │       ├── lib-num_traits.json
+│           │   │   │   │   │       └── output-lib-num_traits
+│           │   │   │   │   ├── cdfa7cbe4025392b/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-num_traits
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-num_traits
+│           │   │   │   │   │       ├── lib-num_traits.json
+│           │   │   │   │   │       └── output-lib-num_traits
+│           │   │   │   │   └── ef5f6398facc67f2/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── num_cpus/
+│           │   │   │   │   └── d5ab20c98948a4b9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-num_cpus
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-num_cpus
+│           │   │   │   │           ├── lib-num_cpus.json
+│           │   │   │   │           └── output-lib-num_cpus
+│           │   │   │   ├── once_cell/
+│           │   │   │   │   ├── 99ea48cd99ad59ff/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-once_cell
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-once_cell
+│           │   │   │   │   │       ├── lib-once_cell.json
+│           │   │   │   │   │       └── output-lib-once_cell
+│           │   │   │   │   └── b38d1d6d658fa5cd/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-once_cell
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-once_cell
+│           │   │   │   │           ├── lib-once_cell.json
+│           │   │   │   │           └── output-lib-once_cell
+│           │   │   │   ├── parking_lot/
+│           │   │   │   │   └── aa5acefd55cc3955/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-parking_lot
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-parking_lot
+│           │   │   │   │           ├── lib-parking_lot.json
+│           │   │   │   │           └── output-lib-parking_lot
+│           │   │   │   ├── parking_lot_core/
+│           │   │   │   │   ├── 83cc72b04b22a30d/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 8b6463af58d75c30/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── 9e9535f0d48d497a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-parking_lot_core
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-parking_lot_core
+│           │   │   │   │           ├── lib-parking_lot_core.json
+│           │   │   │   │           └── output-lib-parking_lot_core
+│           │   │   │   ├── paste/
+│           │   │   │   │   ├── 3633f181e4827d24/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 3b49af141ba798f9/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-paste
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-paste
+│           │   │   │   │   │       ├── lib-paste.json
+│           │   │   │   │   │       └── output-lib-paste
+│           │   │   │   │   └── c6e29371f7031ca9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── pastey/
+│           │   │   │   │   └── 7f7f9b69993abc44/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-pastey
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-pastey
+│           │   │   │   │           ├── lib-pastey.json
+│           │   │   │   │           └── output-lib-pastey
+│           │   │   │   ├── pico-args/
+│           │   │   │   │   └── 808473ef290391b8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-pico_args
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-pico_args
+│           │   │   │   │           ├── lib-pico_args.json
+│           │   │   │   │           └── output-lib-pico_args
+│           │   │   │   ├── pin-project-lite/
+│           │   │   │   │   └── cea02b032de76fb9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-pin_project_lite
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-pin_project_lite
+│           │   │   │   │           ├── lib-pin_project_lite.json
+│           │   │   │   │           └── output-lib-pin_project_lite
+│           │   │   │   ├── pkg-config/
+│           │   │   │   │   └── 469d9469a21d8832/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-pkg_config
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-pkg_config
+│           │   │   │   │           ├── lib-pkg_config.json
+│           │   │   │   │           └── output-lib-pkg_config
+│           │   │   │   ├── png/
+│           │   │   │   │   ├── 25475df8d1c3f3f0/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-png
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-png
+│           │   │   │   │   │       ├── lib-png.json
+│           │   │   │   │   │       └── output-lib-png
+│           │   │   │   │   ├── 95e1f3f063a22890/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-png
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-png
+│           │   │   │   │   │       ├── lib-png.json
+│           │   │   │   │   │       └── output-lib-png
+│           │   │   │   │   ├── c902bd58e1f77504/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-png
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-png
+│           │   │   │   │   │       ├── lib-png.json
+│           │   │   │   │   │       └── output-lib-png
+│           │   │   │   │   └── fd583ffb459d5c86/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-png
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-png
+│           │   │   │   │           ├── lib-png.json
+│           │   │   │   │           └── output-lib-png
+│           │   │   │   ├── polycool/
+│           │   │   │   │   ├── a892591f37978fb1/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-polycool
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-polycool
+│           │   │   │   │   │       ├── lib-polycool.json
+│           │   │   │   │   │       └── output-lib-polycool
+│           │   │   │   │   └── ebfbffa94fa9c3a0/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-polycool
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-polycool
+│           │   │   │   │           ├── lib-polycool.json
+│           │   │   │   │           └── output-lib-polycool
+│           │   │   │   ├── portable-atomic/
+│           │   │   │   │   ├── 3fe5111e6493c3c6/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 65c8e452ee82f78f/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── c3c3687d4a0d4004/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-portable_atomic
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-portable_atomic
+│           │   │   │   │           ├── lib-portable_atomic.json
+│           │   │   │   │           └── output-lib-portable_atomic
+│           │   │   │   ├── proc-macro-crate/
+│           │   │   │   │   └── ffd47b016d2bf20f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-proc_macro_crate
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-proc_macro_crate
+│           │   │   │   │           ├── lib-proc_macro_crate.json
+│           │   │   │   │           └── output-lib-proc_macro_crate
+│           │   │   │   ├── proc-macro2/
+│           │   │   │   │   ├── 41c295257d0a31da/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── b9c87af3072dba83/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── d37b719a64471d01/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── d7b05b74a580a9d1/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-proc_macro2
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-proc_macro2
+│           │   │   │   │   │       ├── lib-proc_macro2.json
+│           │   │   │   │   │       └── output-lib-proc_macro2
+│           │   │   │   │   └── f78818575dfdb4e5/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-proc_macro2
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-proc_macro2
+│           │   │   │   │           ├── lib-proc_macro2.json
+│           │   │   │   │           └── output-lib-proc_macro2
+│           │   │   │   ├── profiling/
+│           │   │   │   │   └── 7fc4507da2088449/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-profiling
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-profiling
+│           │   │   │   │           ├── lib-profiling.json
+│           │   │   │   │           └── output-lib-profiling
+│           │   │   │   ├── profiling-procmacros/
+│           │   │   │   │   └── aae63aa3ae76c74b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-profiling_procmacros
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-profiling_procmacros
+│           │   │   │   │           ├── lib-profiling_procmacros.json
+│           │   │   │   │           └── output-lib-profiling_procmacros
+│           │   │   │   ├── pxfm/
+│           │   │   │   │   ├── 73b3b7e7ed593351/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-pxfm
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-pxfm
+│           │   │   │   │   │       ├── lib-pxfm.json
+│           │   │   │   │   │       └── output-lib-pxfm
+│           │   │   │   │   └── c0e93ae3bdd3a676/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-pxfm
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-pxfm
+│           │   │   │   │           ├── lib-pxfm.json
+│           │   │   │   │           └── output-lib-pxfm
+│           │   │   │   ├── qoi/
+│           │   │   │   │   └── ac542ff2928462b9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-qoi
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-qoi
+│           │   │   │   │           ├── lib-qoi.json
+│           │   │   │   │           └── output-lib-qoi
+│           │   │   │   ├── quick-error/
+│           │   │   │   │   └── 951c5f130a33301b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-quick_error
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-quick_error
+│           │   │   │   │           ├── lib-quick_error.json
+│           │   │   │   │           └── output-lib-quick_error
+│           │   │   │   ├── quote/
+│           │   │   │   │   ├── 25fa7f92234aa951/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-quote
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-quote
+│           │   │   │   │   │       ├── lib-quote.json
+│           │   │   │   │   │       └── output-lib-quote
+│           │   │   │   │   ├── 6097634543b024af/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 6bfa6db0991f65ca/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── a61f7cb9b7b58441/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-quote
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-quote
+│           │   │   │   │   │       ├── lib-quote.json
+│           │   │   │   │   │       └── output-lib-quote
+│           │   │   │   │   └── b2c3af8f5b5febbf/
+│           │   │   │   │       ├── fingerprint/
+│           │   │   │   │       │   ├── run-build-script-build-script-build
+│           │   │   │   │       │   └── run-build-script-build-script-build.json
+│           │   │   │   │       └── run/
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── root-output
+│           │   │   │   │           ├── stderr
+│           │   │   │   │           └── stdout
+│           │   │   │   ├── rangemap/
+│           │   │   │   │   └── 31d4fd9866209767/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rangemap
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rangemap
+│           │   │   │   │           ├── lib-rangemap.json
+│           │   │   │   │           └── output-lib-rangemap
+│           │   │   │   ├── rav1e/
+│           │   │   │   │   ├── 6a47c5c60913f027/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── b5c190b1076b4f86/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   └── cfae6f99e1bd9556/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rav1e
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rav1e
+│           │   │   │   │           ├── lib-rav1e.json
+│           │   │   │   │           └── output-lib-rav1e
+│           │   │   │   ├── ravif/
+│           │   │   │   │   └── 221e4d95a895acf8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-ravif
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-ravif
+│           │   │   │   │           ├── lib-ravif.json
+│           │   │   │   │           └── output-lib-ravif
+│           │   │   │   ├── rayon/
+│           │   │   │   │   └── 4a2851de1eb8941a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rayon
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rayon
+│           │   │   │   │           ├── lib-rayon.json
+│           │   │   │   │           └── output-lib-rayon
+│           │   │   │   ├── rayon-core/
+│           │   │   │   │   ├── 6eaba4f096d9b754/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-rayon_core
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-rayon_core
+│           │   │   │   │   │       ├── lib-rayon_core.json
+│           │   │   │   │   │       └── output-lib-rayon_core
+│           │   │   │   │   ├── d0229e193119fbb5/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── dd5c38119e13f2c8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── regex/
+│           │   │   │   │   └── e83319ba6860408a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-regex
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-regex
+│           │   │   │   │           ├── lib-regex.json
+│           │   │   │   │           └── output-lib-regex
+│           │   │   │   ├── regex-automata/
+│           │   │   │   │   └── e0ddd2bc6c6a588f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-regex_automata
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-regex_automata
+│           │   │   │   │           ├── lib-regex_automata.json
+│           │   │   │   │           └── output-lib-regex_automata
+│           │   │   │   ├── regex-syntax/
+│           │   │   │   │   └── ddca9584fcf17abe/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-regex_syntax
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-regex_syntax
+│           │   │   │   │           ├── lib-regex_syntax.json
+│           │   │   │   │           └── output-lib-regex_syntax
+│           │   │   │   ├── rgb/
+│           │   │   │   │   └── a26a23c366fffc0f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rgb
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rgb
+│           │   │   │   │           ├── lib-rgb.json
+│           │   │   │   │           └── output-lib-rgb
+│           │   │   │   ├── roxmltree/
+│           │   │   │   │   ├── 056fe2355971927c/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-roxmltree
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-roxmltree
+│           │   │   │   │   │       ├── lib-roxmltree.json
+│           │   │   │   │   │       └── output-lib-roxmltree
+│           │   │   │   │   └── 5ebb06684e411412/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-roxmltree
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-roxmltree
+│           │   │   │   │           ├── lib-roxmltree.json
+│           │   │   │   │           └── output-lib-roxmltree
+│           │   │   │   ├── rust-fuzzy-search/
+│           │   │   │   │   └── a6131008725a4470/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rust_fuzzy_search
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rust_fuzzy_search
+│           │   │   │   │           ├── lib-rust_fuzzy_search.json
+│           │   │   │   │           └── output-lib-rust_fuzzy_search
+│           │   │   │   ├── rustc-hash/
+│           │   │   │   │   └── c37bdb9f2355abea/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rustc_hash
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rustc_hash
+│           │   │   │   │           ├── lib-rustc_hash.json
+│           │   │   │   │           └── output-lib-rustc_hash
+│           │   │   │   ├── rustybuzz/
+│           │   │   │   │   ├── 089f5a88368a810b/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-rustybuzz
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-rustybuzz
+│           │   │   │   │   │       ├── lib-rustybuzz.json
+│           │   │   │   │   │       └── output-lib-rustybuzz
+│           │   │   │   │   └── feed12e39f903a09/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-rustybuzz
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-rustybuzz
+│           │   │   │   │           ├── lib-rustybuzz.json
+│           │   │   │   │           └── output-lib-rustybuzz
+│           │   │   │   ├── scopeguard/
+│           │   │   │   │   └── 5cbf0d7e57734647/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-scopeguard
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-scopeguard
+│           │   │   │   │           ├── lib-scopeguard.json
+│           │   │   │   │           └── output-lib-scopeguard
+│           │   │   │   ├── self-rust-tokenize/
+│           │   │   │   │   └── a2f8a6c45f19bfe4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-self_rust_tokenize
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-self_rust_tokenize
+│           │   │   │   │           ├── lib-self_rust_tokenize.json
+│           │   │   │   │           └── output-lib-self_rust_tokenize
+│           │   │   │   ├── self-rust-tokenize-derive/
+│           │   │   │   │   └── 89b8564d3e15a793/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-self_rust_tokenize_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-self_rust_tokenize_derive
+│           │   │   │   │           ├── lib-self_rust_tokenize_derive.json
+│           │   │   │   │           └── output-lib-self_rust_tokenize_derive
+│           │   │   │   ├── serde/
+│           │   │   │   │   ├── 06a1805c4b104d51/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-serde
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-serde
+│           │   │   │   │   │       ├── lib-serde.json
+│           │   │   │   │   │       └── output-lib-serde
+│           │   │   │   │   ├── 24879d2d811acd71/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── bc0ff32a911f6ba6/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── bc1741888c508b46/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-serde
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-serde
+│           │   │   │   │   │       ├── lib-serde.json
+│           │   │   │   │   │       └── output-lib-serde
+│           │   │   │   │   └── ecf207f89fa595bf/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── serde_core/
+│           │   │   │   │   ├── 10a135211aa7378e/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-serde_core
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-serde_core
+│           │   │   │   │   │       ├── lib-serde_core.json
+│           │   │   │   │   │       └── output-lib-serde_core
+│           │   │   │   │   ├── 308ac609e927c81e/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 8f6fb631f2fc04b8/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── c0766abd6dc2798c/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── fae58a6b888af042/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-serde_core
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-serde_core
+│           │   │   │   │           ├── lib-serde_core.json
+│           │   │   │   │           └── output-lib-serde_core
+│           │   │   │   ├── serde_derive/
+│           │   │   │   │   └── 9b73eb407e933870/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-serde_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-serde_derive
+│           │   │   │   │           ├── lib-serde_derive.json
+│           │   │   │   │           └── output-lib-serde_derive
+│           │   │   │   ├── serde_json/
+│           │   │   │   │   ├── 3784f0f96216a6cb/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-serde_json
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-serde_json
+│           │   │   │   │   │       ├── lib-serde_json.json
+│           │   │   │   │   │       └── output-lib-serde_json
+│           │   │   │   │   ├── 461c8485b84da20c/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 4c651e301c188787/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── ad6305952b246990/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── fcdcf83e58047657/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-serde_json
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-serde_json
+│           │   │   │   │           ├── lib-serde_json.json
+│           │   │   │   │           └── output-lib-serde_json
+│           │   │   │   ├── shlex/
+│           │   │   │   │   ├── 19255d13956b626c/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-shlex
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-shlex
+│           │   │   │   │   │       ├── lib-shlex.json
+│           │   │   │   │   │       └── output-lib-shlex
+│           │   │   │   │   └── c4fab1120f839aa2/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-shlex
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-shlex
+│           │   │   │   │           ├── lib-shlex.json
+│           │   │   │   │           └── output-lib-shlex
+│           │   │   │   ├── showreel_2026_hud/
+│           │   │   │   │   ├── 4fc7fdaa3083cafe/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-bin-showreel_2026_hud
+│           │   │   │   │   └── c41bf695d5f677fb/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── bin-showreel_2026_hud
+│           │   │   │   │           ├── bin-showreel_2026_hud.json
+│           │   │   │   │           ├── dep-bin-showreel_2026_hud
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-bin-showreel_2026_hud
+│           │   │   │   ├── simd-adler32/
+│           │   │   │   │   ├── 705a1d1883ef3927/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-simd_adler32
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-simd_adler32
+│           │   │   │   │   │       ├── lib-simd_adler32.json
+│           │   │   │   │   │       └── output-lib-simd_adler32
+│           │   │   │   │   └── ae9f5d54896594c3/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-simd_adler32
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-simd_adler32
+│           │   │   │   │           ├── lib-simd_adler32.json
+│           │   │   │   │           └── output-lib-simd_adler32
+│           │   │   │   ├── simd_helpers/
+│           │   │   │   │   └── 05d3a9b615ac34d4/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-simd_helpers
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-simd_helpers
+│           │   │   │   │           ├── lib-simd_helpers.json
+│           │   │   │   │           └── output-lib-simd_helpers
+│           │   │   │   ├── simplecss/
+│           │   │   │   │   ├── 233da1b95a90eae4/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-simplecss
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-simplecss
+│           │   │   │   │   │       ├── lib-simplecss.json
+│           │   │   │   │   │       └── output-lib-simplecss
+│           │   │   │   │   └── 2539778f3505dfc1/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-simplecss
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-simplecss
+│           │   │   │   │           ├── lib-simplecss.json
+│           │   │   │   │           └── output-lib-simplecss
+│           │   │   │   ├── siphasher/
+│           │   │   │   │   ├── 93332fad24727e69/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-siphasher
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-siphasher
+│           │   │   │   │   │       ├── lib-siphasher.json
+│           │   │   │   │   │       └── output-lib-siphasher
+│           │   │   │   │   └── c3b933dd862f8a80/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-siphasher
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-siphasher
+│           │   │   │   │           ├── lib-siphasher.json
+│           │   │   │   │           └── output-lib-siphasher
+│           │   │   │   ├── slab/
+│           │   │   │   │   └── de72e1c7e1749750/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-slab
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-slab
+│           │   │   │   │           ├── lib-slab.json
+│           │   │   │   │           └── output-lib-slab
+│           │   │   │   ├── slotmap/
+│           │   │   │   │   ├── 4404eb1a97c10914/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-slotmap
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-slotmap
+│           │   │   │   │   │       ├── lib-slotmap.json
+│           │   │   │   │   │       └── output-lib-slotmap
+│           │   │   │   │   ├── 7f89b5cf97fbbd49/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-slotmap
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-slotmap
+│           │   │   │   │   │       ├── lib-slotmap.json
+│           │   │   │   │   │       └── output-lib-slotmap
+│           │   │   │   │   ├── b96e7e3b51dcda7a/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── bfc8f82aa06286a0/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   └── ddf303f3a70136d2/
+│           │   │   │   │       ├── fingerprint/
+│           │   │   │   │       │   ├── run-build-script-build-script-build
+│           │   │   │   │       │   └── run-build-script-build-script-build.json
+│           │   │   │   │       └── run/
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── root-output
+│           │   │   │   │           ├── stderr
+│           │   │   │   │           └── stdout
+│           │   │   │   ├── smallvec/
+│           │   │   │   │   ├── 6312ceb1b2377a8a/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-smallvec
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-smallvec
+│           │   │   │   │   │       ├── lib-smallvec.json
+│           │   │   │   │   │       └── output-lib-smallvec
+│           │   │   │   │   └── 70e1442b1a827b7f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-smallvec
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-smallvec
+│           │   │   │   │           ├── lib-smallvec.json
+│           │   │   │   │           └── output-lib-smallvec
+│           │   │   │   ├── stable_deref_trait/
+│           │   │   │   │   └── 5ddc978afebcd951/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-stable_deref_trait
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-stable_deref_trait
+│           │   │   │   │           ├── lib-stable_deref_trait.json
+│           │   │   │   │           └── output-lib-stable_deref_trait
+│           │   │   │   ├── static_assertions/
+│           │   │   │   │   └── cd85b3ef338b135e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-static_assertions
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-static_assertions
+│           │   │   │   │           ├── lib-static_assertions.json
+│           │   │   │   │           └── output-lib-static_assertions
+│           │   │   │   ├── strict-num/
+│           │   │   │   │   ├── 50993db56b5f7a7d/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-strict_num
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-strict_num
+│           │   │   │   │   │       ├── lib-strict_num.json
+│           │   │   │   │   │       └── output-lib-strict_num
+│           │   │   │   │   └── 990b42850b2d9686/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-strict_num
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-strict_num
+│           │   │   │   │           ├── lib-strict_num.json
+│           │   │   │   │           └── output-lib-strict_num
+│           │   │   │   ├── strsim/
+│           │   │   │   │   └── 1f60cc626f976719/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-strsim
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-strsim
+│           │   │   │   │           ├── lib-strsim.json
+│           │   │   │   │           └── output-lib-strsim
+│           │   │   │   ├── svgr/
+│           │   │   │   │   └── b59b2bd044e2cd1f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-svgr
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-svgr
+│           │   │   │   │           ├── lib-svgr.json
+│           │   │   │   │           └── output-lib-svgr
+│           │   │   │   ├── svgr-macro/
+│           │   │   │   │   └── 4e5ca527bdc81b16/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-svgr_macro
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-svgr_macro
+│           │   │   │   │           ├── lib-svgr_macro.json
+│           │   │   │   │           └── output-lib-svgr_macro
+│           │   │   │   ├── svgrtypes/
+│           │   │   │   │   ├── 0602a395f9b95056/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-svgrtypes
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-svgrtypes
+│           │   │   │   │   │       ├── lib-svgrtypes.json
+│           │   │   │   │   │       └── output-lib-svgrtypes
+│           │   │   │   │   └── 9fd365898e0a7718/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-svgrtypes
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-svgrtypes
+│           │   │   │   │           ├── lib-svgrtypes.json
+│           │   │   │   │           └── output-lib-svgrtypes
+│           │   │   │   ├── syn/
+│           │   │   │   │   ├── 624939733fafb466/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-syn
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-syn
+│           │   │   │   │   │       ├── lib-syn.json
+│           │   │   │   │   │       └── output-lib-syn
+│           │   │   │   │   └── afff8672f22425ce/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-syn
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-syn
+│           │   │   │   │           ├── lib-syn.json
+│           │   │   │   │           └── output-lib-syn
+│           │   │   │   ├── syn-helpers/
+│           │   │   │   │   └── a09e8f7dff9221c2/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-syn_helpers
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-syn_helpers
+│           │   │   │   │           ├── lib-syn_helpers.json
+│           │   │   │   │           └── output-lib-syn_helpers
+│           │   │   │   ├── thiserror/
+│           │   │   │   │   ├── 2381c7e49cc41aa0/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-thiserror
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-thiserror
+│           │   │   │   │   │       ├── lib-thiserror.json
+│           │   │   │   │   │       └── output-lib-thiserror
+│           │   │   │   │   ├── 650aea6ee5f4d629/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   └── 81a2afc1b60bf4ae/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── thiserror-impl/
+│           │   │   │   │   └── f392fd22a8e528b5/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-thiserror_impl
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-thiserror_impl
+│           │   │   │   │           ├── lib-thiserror_impl.json
+│           │   │   │   │           └── output-lib-thiserror_impl
+│           │   │   │   ├── tiff/
+│           │   │   │   │   └── a21809be6963f536/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-tiff
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-tiff
+│           │   │   │   │           ├── lib-tiff.json
+│           │   │   │   │           └── output-lib-tiff
+│           │   │   │   ├── tiny-skia/
+│           │   │   │   │   └── 7a54628575d3590c/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-tiny_skia
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-tiny_skia
+│           │   │   │   │           ├── lib-tiny_skia.json
+│           │   │   │   │           └── output-lib-tiny_skia
+│           │   │   │   ├── tiny-skia-path/
+│           │   │   │   │   ├── 2e1eb3ae35018f80/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-tiny_skia_path
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-tiny_skia_path
+│           │   │   │   │   │       ├── lib-tiny_skia_path.json
+│           │   │   │   │   │       └── output-lib-tiny_skia_path
+│           │   │   │   │   └── 7bd2afa5743376f6/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-tiny_skia_path
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-tiny_skia_path
+│           │   │   │   │           ├── lib-tiny_skia_path.json
+│           │   │   │   │           └── output-lib-tiny_skia_path
+│           │   │   │   ├── tinyvec/
+│           │   │   │   │   ├── 71df4c0cb4c5f00f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-tinyvec
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-tinyvec
+│           │   │   │   │   │       ├── lib-tinyvec.json
+│           │   │   │   │   │       └── output-lib-tinyvec
+│           │   │   │   │   └── ddc36f66780255b3/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-tinyvec
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-tinyvec
+│           │   │   │   │           ├── lib-tinyvec.json
+│           │   │   │   │           └── output-lib-tinyvec
+│           │   │   │   ├── toml_datetime/
+│           │   │   │   │   └── 5f35c4d43ea0b815/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-toml_datetime
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-toml_datetime
+│           │   │   │   │           ├── lib-toml_datetime.json
+│           │   │   │   │           └── output-lib-toml_datetime
+│           │   │   │   ├── toml_edit/
+│           │   │   │   │   └── f546f2403935b8a2/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-toml_edit
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-toml_edit
+│           │   │   │   │           ├── lib-toml_edit.json
+│           │   │   │   │           └── output-lib-toml_edit
+│           │   │   │   ├── toml_parser/
+│           │   │   │   │   └── 0c4eee447f11bd0e/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-toml_parser
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-toml_parser
+│           │   │   │   │           ├── lib-toml_parser.json
+│           │   │   │   │           └── output-lib-toml_parser
+│           │   │   │   ├── ttf-parser/
+│           │   │   │   │   ├── 2d039ce95fc22431/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-ttf_parser
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-ttf_parser
+│           │   │   │   │   │       ├── lib-ttf_parser.json
+│           │   │   │   │   │       └── output-lib-ttf_parser
+│           │   │   │   │   └── ba047eeb6a01ab97/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-ttf_parser
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-ttf_parser
+│           │   │   │   │           ├── lib-ttf_parser.json
+│           │   │   │   │           └── output-lib-ttf_parser
+│           │   │   │   ├── typewit/
+│           │   │   │   │   └── b2d6d9a420d976c9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-typewit
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-typewit
+│           │   │   │   │           ├── lib-typewit.json
+│           │   │   │   │           └── output-lib-typewit
+│           │   │   │   ├── typewit_proc_macros/
+│           │   │   │   │   └── ed324ddd581ecba9/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-typewit_proc_macros
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-typewit_proc_macros
+│           │   │   │   │           ├── lib-typewit_proc_macros.json
+│           │   │   │   │           └── output-lib-typewit_proc_macros
+│           │   │   │   ├── unicode-bidi/
+│           │   │   │   │   ├── 467287ea0a367cc6/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_bidi
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_bidi
+│           │   │   │   │   │       ├── lib-unicode_bidi.json
+│           │   │   │   │   │       └── output-lib-unicode_bidi
+│           │   │   │   │   └── b00eda32e9453aa6/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_bidi
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_bidi
+│           │   │   │   │           ├── lib-unicode_bidi.json
+│           │   │   │   │           └── output-lib-unicode_bidi
+│           │   │   │   ├── unicode-bidi-mirroring/
+│           │   │   │   │   ├── 2efe6738e17767fb/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_bidi_mirroring
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_bidi_mirroring
+│           │   │   │   │   │       ├── lib-unicode_bidi_mirroring.json
+│           │   │   │   │   │       └── output-lib-unicode_bidi_mirroring
+│           │   │   │   │   └── bb748e3382d8c835/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_bidi_mirroring
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_bidi_mirroring
+│           │   │   │   │           ├── lib-unicode_bidi_mirroring.json
+│           │   │   │   │           └── output-lib-unicode_bidi_mirroring
+│           │   │   │   ├── unicode-ccc/
+│           │   │   │   │   ├── 03ba4ebf98228de9/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_ccc
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_ccc
+│           │   │   │   │   │       ├── lib-unicode_ccc.json
+│           │   │   │   │   │       └── output-lib-unicode_ccc
+│           │   │   │   │   └── de4b41447a82833f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_ccc
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_ccc
+│           │   │   │   │           ├── lib-unicode_ccc.json
+│           │   │   │   │           └── output-lib-unicode_ccc
+│           │   │   │   ├── unicode-ident/
+│           │   │   │   │   ├── 08ee9d9f818bc52e/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_ident
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_ident
+│           │   │   │   │   │       ├── lib-unicode_ident.json
+│           │   │   │   │   │       └── output-lib-unicode_ident
+│           │   │   │   │   └── cf0c1e143a57fe69/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_ident
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_ident
+│           │   │   │   │           ├── lib-unicode_ident.json
+│           │   │   │   │           └── output-lib-unicode_ident
+│           │   │   │   ├── unicode-properties/
+│           │   │   │   │   ├── 138b89060412ac7f/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_properties
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_properties
+│           │   │   │   │   │       ├── lib-unicode_properties.json
+│           │   │   │   │   │       └── output-lib-unicode_properties
+│           │   │   │   │   └── 38f2724e88a2ee17/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_properties
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_properties
+│           │   │   │   │           ├── lib-unicode_properties.json
+│           │   │   │   │           └── output-lib-unicode_properties
+│           │   │   │   ├── unicode-script/
+│           │   │   │   │   ├── 026af3e1f55373ca/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_script
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_script
+│           │   │   │   │   │       ├── lib-unicode_script.json
+│           │   │   │   │   │       └── output-lib-unicode_script
+│           │   │   │   │   └── 5ca6118844b65fec/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_script
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_script
+│           │   │   │   │           ├── lib-unicode_script.json
+│           │   │   │   │           └── output-lib-unicode_script
+│           │   │   │   ├── unicode-vo/
+│           │   │   │   │   ├── 9d5708dc858007bb/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-unicode_vo
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-unicode_vo
+│           │   │   │   │   │       ├── lib-unicode_vo.json
+│           │   │   │   │   │       └── output-lib-unicode_vo
+│           │   │   │   │   └── f6e0d745f53a77ad/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_vo
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_vo
+│           │   │   │   │           ├── lib-unicode_vo.json
+│           │   │   │   │           └── output-lib-unicode_vo
+│           │   │   │   ├── unicode-width/
+│           │   │   │   │   └── 7644d0b0932c2982/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unicode_width
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unicode_width
+│           │   │   │   │           ├── lib-unicode_width.json
+│           │   │   │   │           └── output-lib-unicode_width
+│           │   │   │   ├── unit-prefix/
+│           │   │   │   │   └── b662189c1422738a/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-unit_prefix
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-unit_prefix
+│           │   │   │   │           ├── lib-unit_prefix.json
+│           │   │   │   │           └── output-lib-unit_prefix
+│           │   │   │   ├── usvgr/
+│           │   │   │   │   ├── 188bae3dabcb9639/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-usvgr
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-usvgr
+│           │   │   │   │   │       ├── lib-usvgr.json
+│           │   │   │   │   │       └── output-lib-usvgr
+│           │   │   │   │   └── d1b2407b98bc2f3b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-usvgr
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-usvgr
+│           │   │   │   │           ├── lib-usvgr.json
+│           │   │   │   │           └── output-lib-usvgr
+│           │   │   │   ├── utf8parse/
+│           │   │   │   │   └── 514d416c13fc197b/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-utf8parse
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-utf8parse
+│           │   │   │   │           ├── lib-utf8parse.json
+│           │   │   │   │           └── output-lib-utf8parse
+│           │   │   │   ├── uuid/
+│           │   │   │   │   └── 30befa7023392e84/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-uuid
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-uuid
+│           │   │   │   │           ├── lib-uuid.json
+│           │   │   │   │           └── output-lib-uuid
+│           │   │   │   ├── v_frame/
+│           │   │   │   │   └── 887b99828dc838ae/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-v_frame
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-v_frame
+│           │   │   │   │           ├── lib-v_frame.json
+│           │   │   │   │           └── output-lib-v_frame
+│           │   │   │   ├── version_check/
+│           │   │   │   │   └── af2df816436dec54/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-version_check
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-version_check
+│           │   │   │   │           ├── lib-version_check.json
+│           │   │   │   │           └── output-lib-version_check
+│           │   │   │   ├── webvtt-parser/
+│           │   │   │   │   ├── 11baf6bac5e17046/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-webvtt_parser
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-webvtt_parser
+│           │   │   │   │   │       ├── lib-webvtt_parser.json
+│           │   │   │   │   │       └── output-lib-webvtt_parser
+│           │   │   │   │   └── 1c8cd616d68a64c8/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-webvtt_parser
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-webvtt_parser
+│           │   │   │   │           ├── lib-webvtt_parser.json
+│           │   │   │   │           └── output-lib-webvtt_parser
+│           │   │   │   ├── weezl/
+│           │   │   │   │   └── 0869a957b92563bc/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-weezl
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-weezl
+│           │   │   │   │           ├── lib-weezl.json
+│           │   │   │   │           └── output-lib-weezl
+│           │   │   │   ├── winnow/
+│           │   │   │   │   └── 61b1394f1c9c8664/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-winnow
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-winnow
+│           │   │   │   │           ├── lib-winnow.json
+│           │   │   │   │           └── output-lib-winnow
+│           │   │   │   ├── xmlwriter/
+│           │   │   │   │   ├── 2db02671d9405b34/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-xmlwriter
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-xmlwriter
+│           │   │   │   │   │       ├── lib-xmlwriter.json
+│           │   │   │   │   │       └── output-lib-xmlwriter
+│           │   │   │   │   └── 52ae83660a9f1555/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-xmlwriter
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-xmlwriter
+│           │   │   │   │           ├── lib-xmlwriter.json
+│           │   │   │   │           └── output-lib-xmlwriter
+│           │   │   │   ├── y4m/
+│           │   │   │   │   └── 9850b569c2b4b1ed/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-y4m
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-y4m
+│           │   │   │   │           ├── lib-y4m.json
+│           │   │   │   │           └── output-lib-y4m
+│           │   │   │   ├── zerocopy/
+│           │   │   │   │   ├── 0ba64103eb9a3e8a/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 2c56a7cc0559573c/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 86581b3fdc49c9ea/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── a0bab57453348671/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── df8c3c685372cfd0/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-zerocopy
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-zerocopy
+│           │   │   │   │   │       ├── lib-zerocopy.json
+│           │   │   │   │   │       └── output-lib-zerocopy
+│           │   │   │   │   └── edd1391512c0a502/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-zerocopy
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-zerocopy
+│           │   │   │   │           ├── lib-zerocopy.json
+│           │   │   │   │           └── output-lib-zerocopy
+│           │   │   │   ├── zerocopy-derive/
+│           │   │   │   │   └── d52c12a78412eb61/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-zerocopy_derive
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-zerocopy_derive
+│           │   │   │   │           ├── lib-zerocopy_derive.json
+│           │   │   │   │           └── output-lib-zerocopy_derive
+│           │   │   │   ├── zmij/
+│           │   │   │   │   ├── 4742fa1fd26255e7/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 7e13f9b218ffc825/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-zmij
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-zmij
+│           │   │   │   │   │       ├── lib-zmij.json
+│           │   │   │   │   │       └── output-lib-zmij
+│           │   │   │   │   ├── 95be8a39ae4d042f/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── c2100278cf368df9/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-zmij
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-zmij
+│           │   │   │   │   │       ├── lib-zmij.json
+│           │   │   │   │   │       └── output-lib-zmij
+│           │   │   │   │   └── fa15a9b6acb6aaff/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── build-script-build-script-build
+│           │   │   │   │           ├── build-script-build-script-build.json
+│           │   │   │   │           ├── dep-build-script-build-script-build
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           └── output-build-script-build-script-build
+│           │   │   │   ├── zune-core/
+│           │   │   │   │   ├── 153ba8a55598cc86/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-zune_core
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-zune_core
+│           │   │   │   │   │       ├── lib-zune_core.json
+│           │   │   │   │   │       └── output-lib-zune_core
+│           │   │   │   │   └── ee3dfbaaa0171470/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-zune_core
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-zune_core
+│           │   │   │   │           ├── lib-zune_core.json
+│           │   │   │   │           └── output-lib-zune_core
+│           │   │   │   ├── zune-inflate/
+│           │   │   │   │   └── ef1cc5406b38b38f/
+│           │   │   │   │       └── fingerprint/
+│           │   │   │   │           ├── dep-lib-zune_inflate
+│           │   │   │   │           ├── invoked.timestamp
+│           │   │   │   │           ├── lib-zune_inflate
+│           │   │   │   │           ├── lib-zune_inflate.json
+│           │   │   │   │           └── output-lib-zune_inflate
+│           │   │   │   └── zune-jpeg/
+│           │   │   │       ├── 3870006aad9cb81d/
+│           │   │   │       │   └── fingerprint/
+│           │   │   │       │       ├── dep-lib-zune_jpeg
+│           │   │   │       │       ├── invoked.timestamp
+│           │   │   │       │       ├── lib-zune_jpeg
+│           │   │   │       │       ├── lib-zune_jpeg.json
+│           │   │   │       │       └── output-lib-zune_jpeg
+│           │   │   │       └── 8c4bf81a9a2e8e64/
+│           │   │   │           └── fingerprint/
+│           │   │   │               ├── dep-lib-zune_jpeg
+│           │   │   │               ├── invoked.timestamp
+│           │   │   │               ├── lib-zune_jpeg
+│           │   │   │               ├── lib-zune_jpeg.json
+│           │   │   │               └── output-lib-zune_jpeg
+│           │   │   ├── examples/
+│           │   │   ├── incremental/
+│           │   │   ├── .cargo-artifact-lock
+│           │   │   ├── .cargo-build-lock
+│           │   │   ├── .cargo-lock
+│           │   │   ├── showreel_2026_hud
+│           │   │   └── showreel_2026_hud.d
+│           │   ├── .rustc_info.json
+│           │   └── CACHEDIR.TAG
+│           ├── .gitignore
+│           ├── Cargo.lock
+│           ├── Cargo.toml
+│           ├── config.json
+│           └── skills-lock.json
+├── public/
+│   ├── assets/
+│   │   ├── Project 1/
+│   │   │   ├── act0/
+│   │   │   │   ├── products/
+│   │   │   │   │   ├── puffy_cloud_45deg_clean.png
+│   │   │   │   │   ├── puffy_cloud_45deg_dirty.png
+│   │   │   │   │   ├── puffy_lux_45deg_clean.png
+│   │   │   │   │   ├── puffy_lux_45deg_dirty.png
+│   │   │   │   │   ├── puffy_royal_45deg_clean.png
+│   │   │   │   │   └── puffy_royal_45deg_dirty.png
+│   │   │   │   └── ui/
+│   │   │   │       ├── action_buttons.svg
+│   │   │   │       ├── badge_error_red.svg
+│   │   │   │       ├── badge_pass_green.svg
+│   │   │   │       ├── btn_delete.svg
+│   │   │   │       ├── btn_enter_to_dream.svg
+│   │   │   │       └── cursor_macos.svg
+│   │   │   ├── act1/
+│   │   │   │   ├── act01_gun_oneshot.mp4
+│   │   │   │   ├── act01_pipeline.mp4
+│   │   │   │   ├── cinematic_tour_360.mp4
+│   │   │   │   ├── cinematic_tour_360.webm
+│   │   │   │   ├── digital_trigger_gun_shot.mp4
+│   │   │   │   ├── gun_barrel_intro.mp4
+│   │   │   │   ├── pass00_dawn_sky.png
+│   │   │   │   ├── pass01_meadow_clean.png
+│   │   │   │   ├── pass02_sheep_flock.png
+│   │   │   │   ├── pass03_mattress_pad.png
+│   │   │   │   └── puffy_cloud_logo.svg
+│   │   │   ├── act2/
+│   │   │   │   ├── act2_manifest.json
+│   │   │   │   ├── shot01_classic_japandi_cloud.mp4
+│   │   │   │   ├── shot02_modern_nordic_lux.mp4
+│   │   │   │   ├── shot03_classic_midcentury_royal.mp4
+│   │   │   │   ├── shot04_modern_urban_cloud.mp4
+│   │   │   │   ├── shot05_classic_nordic_lux.mp4
+│   │   │   │   ├── shot06_modern_japandi_royal.mp4
+│   │   │   │   ├── shot07_classic_urban_lux.mp4
+│   │   │   │   └── shot08_hero_classic_japandi_royal.mp4
+│   │   │   ├── act3/
+│   │   │   │   ├── act3_manifest.json
+│   │   │   │   ├── clip01_core_explosion_bloom.mp4
+│   │   │   │   ├── clip02_hero_coils_inspection.mp4
+│   │   │   │   └── clip03_magnetic_snap_back.mp4
+│   │   │   ├── act4/
+│   │   │   │   ├── macro_foam_dent_closeup.mp4
+│   │   │   │   └── screen_tactile_rebound_demo.mp4
+│   │   │   └── templates/
+│   │   │       ├── saas-demo-dashboard.svg
+│   │   │       └── saas-demo-logo.svg
+│   │   └── showreel_2026/
+│   │       ├── fframes_clips/
+│   │       │   └── ff_01_vector_hud.mp4
+│   │       ├── qa_sheets/
+│   │       │   ├── showreel_candidates_overview.png
+│   │       │   └── staged_clips_qa.png
+│   │       └── staged_clips/
+│   │           ├── _transcode_log.json
+│   │           ├── ac_landing_tour.mp4
+│   │           ├── ac_showcase_playground_flipbook.mp4
+│   │           ├── anipang3_water_ad_30s.mp4
+│   │           ├── audio_analysis_report.json
+│   │           ├── candidates_index.json
+│   │           ├── candidates_web_supplement.json
+│   │           ├── Chai_Communication_Meritz_Partners_24fps.mp4
+│   │           ├── Crabit_Korea_Commercial_1080p.mp4
+│   │           ├── manifest.json
+│   │           ├── MAP 3D.mov.mp4
+│   │           ├── model3d_holographiccore.mp4
+│   │           ├── model3d_kinematic_differential_gearbox.mp4
+│   │           ├── model3d_optical_bench_interferometer.mp4
+│   │           ├── model3d_rolls_royce_trent_970.mp4
+│   │           ├── model3d_tokamak_reactor_core.mp4
+│   │           ├── New Normal vegan.mov
+│   │           ├── PuffyMasterCommercial.mp4
+│   │           ├── transcoded_abe_cosrx_hevc.mp4
+│   │           ├── transcoded_ac_avery_loop.mp4
+│   │           ├── transcoded_ac_enter_to_dream_loop.mp4
+│   │           ├── transcoded_ac_packaging_foundry_loop.mp4
+│   │           ├── transcoded_ac_remotion_aniara_loop.mp4
+│   │           ├── transcoded_ac_vibepath_loop.mp4
+│   │           ├── transcoded_apf_scb6119_3d.mp4
+│   │           ├── transcoded_nnv_full_moon_night.mp4
+│   │           ├── transcoded_nnv_water_flowing_cliff.mp4
+│   │           ├── transcoded_puffy_cinematic_tour_360.mp4
+│   │           ├── transcoded_vibepath_saigon_landing.mp4
+│   │           ├── web_auto_banner_showcase.mp4
+│   │           ├── web_new_normal_vegan.mp4
+│   │           └── web_webapp_presentation.mp4
+│   ├── audio/
+│   │   ├── ambience/
+│   │   │   ├── magnetic_snap.wav
+│   │   │   ├── rifling_spiral_wind.wav
+│   │   │   ├── riser_trigger.wav
+│   │   │   └── transition_whoosh.wav
+│   │   ├── bgm/
+│   │   │   └── master_bgm_track.mp3
+│   │   ├── sfx/
+│   │   │   ├── In the palm of a hand.mp3
+│   │   │   └── sub_bass_slam.wav
+│   │   └── vocals/
+│   │       ├── vocal_01_hook.wav
+│   │       ├── vocal_02_anomaly.wav
+│   │       ├── vocal_03_snap.wav
+│   │       └── vocal_04_outro.wav
+│   └── docs/
+├── scripts/
+│   ├── extract_audio_beats.py
+│   ├── generate_repo_tree.py
+│   ├── render-act01-gun-oneshot.mjs
+│   ├── render-trigger-gun-shot.mjs
+│   ├── seam_stills.sh
+│   └── seam_stills2.sh
+├── site-configs/
+│   └── templates/
+│       └── saas-demo.json
+├── src/
+│   ├── components/
+│   │   ├── motion/
+│   │   │   ├── BlurZoomTransition.meta.json
+│   │   │   ├── BlurZoomTransition.tsx
+│   │   │   ├── DigitRoll.meta.json
+│   │   │   ├── DigitRoll.tsx
+│   │   │   ├── DustField.meta.json
+│   │   │   ├── DustField.tsx
+│   │   │   ├── HudCalloutLine.tsx
+│   │   │   ├── InteractiveCursorRig.tsx
+│   │   │   ├── MacCodeEditor.tsx
+│   │   │   ├── PipelineFlowGraph.tsx
+│   │   │   ├── RedMetricRuler.tsx
+│   │   │   ├── SpotlightSweep.meta.json
+│   │   │   ├── SpotlightSweep.tsx
+│   │   │   ├── SymmetricalHookTypography.tsx
+│   │   │   ├── UltramockCameraController.tsx
+│   │   │   └── WebsiteShowcase.tsx
+│   │   ├── props-3d/
+│   │   │   ├── BlackRockStage.meta.json
+│   │   │   ├── BlackRockStage.tsx
+│   │   │   ├── DigitalMagnifier3D.meta.json
+│   │   │   ├── DigitalMagnifier3D.tsx
+│   │   │   ├── DigitalTriggerGun3D.meta.json
+│   │   │   ├── DigitalTriggerGun3D.tsx
+│   │   │   ├── MacBookPro3DStage.meta.json
+│   │   │   ├── MacBookPro3DStage.tsx
+│   │   │   ├── PhoneDevice3DStage.meta.json
+│   │   │   ├── PhoneDevice3DStage.tsx
+│   │   │   ├── StudioLightingRig.meta.json
+│   │   │   └── StudioLightingRig.tsx
+│   │   ├── studio/
+│   │   │   ├── Act00StudioStage.tsx
+│   │   │   ├── MacBookWorkspaceStage.tsx
+│   │   │   └── ProceduralContactShadow.tsx
+│   │   ├── ui/
+│   │   │   └── CyberpunkHudElements.tsx
+│   │   └── index.ts
+│   ├── config/
+│   │   └── act1_manifest.json
+│   ├── data/
+│   │   └── audio_beat_map.json
+│   ├── scenes/
+│   │   ├── templates/
+│   │   │   ├── SaaSMasterCommercialTemplate.tsx
+│   │   │   ├── TemplateAct01SlamHookStage.tsx
+│   │   │   ├── TemplateAct02GlassSlatesStage.tsx
+│   │   │   ├── TemplateAct03BentoFeaturesStage.tsx
+│   │   │   └── TemplateAct04MacBookOutroStage.tsx
+│   │   ├── Act01GunBarrelIntro.tsx
+│   │   ├── Act01GunOneShot.tsx
+│   │   ├── Act01MasterComposition.tsx
+│   │   ├── Act01MasterDraft.tsx
+│   │   ├── Act01TriggerGunShot.tsx
+│   │   ├── Act01WoolMeadowStage.tsx
+│   │   ├── Act02BedroomSanctuaryComposition.tsx
+│   │   ├── Act03MattressAnatomyComposition.tsx
+│   │   ├── Act04InteractiveWebappOutro.tsx
+│   │   └── PuffyMasterCommercial.tsx
+│   ├── schemas/
+│   │   └── templates/
+│   │       └── universalWebAppSchema.ts
+│   ├── utils/
+│   │   └── useAudioReactive.ts
+│   ├── assets.d.ts
+│   ├── index.ts
+│   ├── PuffyHeroComposition.tsx
+│   └── Root.tsx
+├── .gitignore
+├── .gitkeep
+├── AGENT.md
+├── package-lock.json
+├── package.json
+├── README.md
+├── remotion.config.ts
+├── sample_props.json
+├── TREE.txt
+└── tsconfig.json
