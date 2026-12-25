@@ -4,7 +4,83 @@
 # Mọi file/folder được phép tồn tại đều phải có tên trong sổ hộ khẩu này.
 # ==============================================================================
 
+├── docs/
+│   ├── storyboards/
+│   │   ├── aniara.storyboard.md
+│   │   ├── chai-meritz-2611.storyboard.md
+│   │   ├── crabit-korea.storyboard.md
+│   │   ├── magicswap-automation-48h.storyboard.md
+│   │   ├── puffy-master-commercial.storyboard.md
+│   │   ├── puffy.storyboard.md
+│   │   └── wemade-anipang3.storyboard.md
+│   └── YEAR_END_RECAP_INDEX.md
+├── examples/
+│   ├── scr/
+│   │   ├── city/
+│   │   │   ├── build.rs
+│   │   │   ├── data.rs
+│   │   │   ├── flight.rs
+│   │   │   ├── outer.rs
+│   │   │   ├── textures.rs
+│   │   │   └── traffic.rs
+│   │   ├── desert/
+│   │   │   ├── factory.rs
+│   │   │   ├── line.rs
+│   │   │   ├── mod.rs
+│   │   │   ├── sunrise.rs
+│   │   │   ├── terrain.rs
+│   │   │   └── walk.rs
+│   │   ├── factory/
+│   │   │   ├── arm.rs
+│   │   │   ├── board.rs
+│   │   │   ├── crowd.rs
+│   │   │   ├── eggs.rs
+│   │   │   ├── engineer.rs
+│   │   │   ├── hall.rs
+│   │   │   ├── mod.rs
+│   │   │   └── wave.rs
+│   │   ├── montage/
+│   │   │   ├── bridge/
+│   │   │   │   └── machines.rs
+│   │   │   ├── rocket/
+│   │   │   │   └── machines.rs
+│   │   │   ├── bay.rs
+│   │   │   ├── bridge.rs
+│   │   │   ├── golden_gate.rs
+│   │   │   ├── greenhouse.rs
+│   │   │   ├── mod.rs
+│   │   │   ├── rocket.rs
+│   │   │   ├── school.rs
+│   │   │   ├── water.rs
+│   │   │   └── wind.rs
+│   │   ├── opening/
+│   │   │   ├── field.rs
+│   │   │   ├── mod.rs
+│   │   │   └── terminal.rs
+│   │   ├── shot/
+│   │   │   ├── mod (1).rs
+│   │   │   └── title.rs
+│   │   ├── assets.rs
+│   │   ├── city.rs
+│   │   ├── figure.rs
+│   │   ├── lib.rs
+│   │   ├── look.rs
+│   │   ├── main.rs
+│   │   └── stars.rs
+│   ├── ASSETS.md
+│   ├── Cargo.toml
+│   ├── fetch-assets.sh
+│   ├── fetch-nyc.sh
+│   ├── fetch-sf.sh
+│   ├── make-billboards.sh
+│   ├── make-soundtrack.sh
+│   ├── nyc.py
+│   ├── SCRIPT.md
+│   └── setup.sh
 ├── notebooklm_export/
+│   ├── docs_storyboards.txt
+│   ├── examples.txt
+│   ├── pipelines_fframes.txt
 │   ├── public_assets.txt
 │   ├── root.txt
 │   ├── scripts.txt
