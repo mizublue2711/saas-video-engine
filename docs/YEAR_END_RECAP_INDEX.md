@@ -1,6 +1,6 @@
 # YEAR-END RECAP INDEX (SSOT) — Showreel 2026: "IN THE PALM OF A HAND"
 
-> **Trạng thái:** SSOT Read-Only Resource & Beat Map (CHƯA viết code TSX/Rust/HTML hay render video).
+> **Trạng thái:** SSOT Resource & Beat Map — **Đã cập nhật bổ sung Track A, Track B (`ff_02..ff_04`), `new-normal-vegan/` và liên kết `docs/storyboards/showreel-2026.storyboard.md` (`DRAFT_READY_FOR_REVIEW`, 2026-12-25).** *(Chưa viết `Showreel2026Master.tsx`, chưa sửa `Root.tsx`, chưa render final.)*
 > **Ngày khóa chỉ mục:** `2026-12-25`
 > **Chủ đề xuyên suốt:** *IN THE PALM OF A HAND — Từ đôi tay thủ công & cú chạm đầu tiên đến hệ thống sống thu gọn trong lòng bàn tay.*
 > **Quy ước đặt tên kịch bản tiếp theo:** `docs/storyboards/showreel-2026.storyboard.md` *(không dùng `SCRIPT.md` để tránh nhầm với thư mục `scripts/`).*
@@ -197,3 +197,46 @@
 - [ ] **Hàng rào đồng bộ `VideoTexture` & giới hạn Blur:** Dùng `delayRender()`/`continueRender()` khi nạp `<video>` vào `MacBookPro3DStage`, giữ CSS `blur() < 10px`, và dùng `spring({ damping: 26 })` cho cú orbit lớn (nguồn: `puffy-master-commercial`, `puffy`).
 - [ ] **Cấm `--` trong comment SVG XML** để tránh crash `resvg-js` (nguồn: `crabit-korea`).
 - [ ] **Kiểm định Safe Zone đa tỷ lệ (`safeZones.ts`):** Mọi badge/CTA trên `9:16` hoặc khi bọc trong `PhoneDevice3DStage` phải chạy kiểm tra không che mặt/không cắt mép.
+
+
+---
+
+## 5. Bổ sung Phôi Mới Khảo Sát & Đồng bộ Track A / Track B (`2026-12-25`)
+
+> **Liên kết kịch bản chính:** [`docs/storyboards/showreel-2026.storyboard.md`](storyboards/showreel-2026.storyboard.md) (`1787 frames @ 30fps`, `1920x1080`, `DRAFT_READY_FOR_REVIEW`).
+
+### 5.1. New Normal Vegan Showcase Assets (`public/assets/showreel_2026/new-normal-vegan/` — đã chạy `ffprobe`)
+
+| Nhóm / File | Codec / Res / PixFmt / FPS / Frames | Dung lượng | Cờ kỹ thuật & Chọn dùng |
+| --- | --- | --- | --- |
+| `MASTER_CLEAN_1080p60.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `2220f` (`37.0s`) | `32.49MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` — tham chiếu |
+| `MASTER_SHOWCASE_1080p60.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `2790f` (`46.5s`) | `35.77MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` — tham chiếu |
+| `pass_a_editorial/01_intro_spring.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `660f` (`11.0s`) | `9.9MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| `pass_a_editorial/02_summer.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `570f` (`9.5s`) | `9.56MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| `pass_a_editorial/03_autumn.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `390f` (`6.5s`) | `6.38MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| `pass_a_editorial/04_winter.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `600f` (`10.0s`) | `5.76MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| `pass_a_editorial/05_ui_corridor_blog.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `570f` (`9.5s`) | `4.17MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| **`pass_b_clean/01_intro_spring.mp4`** | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `660f` (`11.0s`) | `9.22MB` | **`[SELECTED Shot 2.7]`** `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| **`pass_b_clean/02_summer.mp4`** | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `570f` (`9.5s`) | `10.19MB` | **`[SELECTED Shot 2.8]`** `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| **`pass_b_clean/03_autumn.mp4`** | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `390f` (`6.5s`) | `7.09MB` | *(Tùy chọn Shot 2.9)* `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| `pass_b_clean/04_winter.mp4` | `h264/High`, `1920x1080`, `yuv420p`, `60/1`, `600f` (`10.0s`) | `5.99MB` | `[NEEDS_30FPS_CFR_TRANSCODE]` |
+| **`isolated/spring_loop_360_dark_30fps.mp4`** | `h264/High`, `960x1708`, `yuv420p`, `30/1`, `159f` (`5.3s`) | `8.93MB` | **`[SELECTED Shot 2.7]`** Ready CFR `30fps` |
+| `isolated/*_dark_30fps.mp4` (7 file còn lại) | `h264/High`, `960x1708`, `yuv420p`, `30/1`, `63f–88f` | `1.26–2.64MB` | Ready CFR `30fps` (`spring_food_dropping`, `spring_motion_end`, `summer_ingredients_dropping`, `summer_vegan_bowl_turntable`, `winter_cooking_pot_turntable`, `winter_ingredients_dropping_wine`, `winter_wine_pouring_pot`) |
+| `isolated/*_alpha_30fps.mov` (8 file) | `prores/4444`, `960x1708`, `yuva444p12le`, `30/1`, `63f–159f` | `33.77–149.27MB` | `[PRO_RES_ALPHA_MOV]` — dự phòng cutout alpha; kiểm thử decode Chromium/VP9 nếu nhúng trực tiếp |
+
+### 5.2. Track A & Track B Outputs Đã Verify (Khớp `STATE.json`)
+
+- **Track B (`public/assets/showreel_2026/fframes_clips/`, `1920x1080`, `h264/High`, `yuv420p`, `30/1 fps`):**
+  - `ff_01_vector_hud.mp4` (`90f` / `3.0s`, `0.59MB`) — commit `57ff7b9`
+  - `ff_02_shutter_liveview.mp4` (`120f` / `4.0s`, `0.77MB`, trigger @ `1.50s` = `f45`) — commit `2e1e0e0`
+  - `ff_03_machine_telemetry.mp4` (`180f` / `6.0s`, `1.78MB`, 7 mốc `GEARBOX` → `VIBEPATH`) — commit `2e1e0e0`
+  - `ff_04_convergence_wireframe.mp4` (`90f` / `3.0s`, `0.92MB`, lock @ `2.15s` = `f65`) — commit `2e1e0e0`
+- **Track A UI Dissection Layers (`src/scenes/showreel_2026/ui_layers/`, đã đăng ký trong `src/Root.tsx`, `1920x1080 @ 30fps`):**
+  - `AveUiDissectionLayer.tsx` (`180f` / `6.0s`): Shot 1 Isometric 5-Track NLE (`f0–f90`) + Shot 2 5-Node Bezier DAG (`f90–f180`).
+  - `AbeBannerDissectionLayer.tsx` (`150f` / `5.0s`): 3D Keepsake Folder Lid (`f8–f65`) + Multi-ratio cards + 180° Y-flip (`f78–f135`).
+  - `NnvEditorialBreathLayer.tsx` (`150f` / `5.0s`): Static editorial spread + `VeganGlassLogo3D` + `GlassSlate` (zero beat shake).
+- **Track A Normalized `30fps CFR` Clips (`public/assets/showreel_2026/staged_clips/`):** `aniara_v3_s02b_30fps.mp4`, `aniara_v3_s03_30fps.mp4`, `aniara_v3_s03b_30fps.mp4`, `aniara_vid_s05b1_30fps.mp4`, `aniara_vid_s05b2_30fps.mp4`, `aniara_vid_s05c_30fps.mp4`, `aniara_s09_v2v_trimmed_30fps.mp4` (`142f` / `4.733s`), `chai_meritz_partners_30fps.mp4`, `crabit_korea_commercial_30fps.mp4`, `map_3d_flyover_30fps.mp4`, `web_auto_video_engine_tour_30fps.mp4`.
+
+### 5.3. Ghi chú `Showcase3DReel`
+- Composition `Showcase3DReel` / `Showcase3DReelScene` **không tồn tại** trong `saas-video-engine/src/`.
+- Storyboard Showreel 2026 tạm khóa **baseline đã verify** `AveUiDissectionLayer` cho Shot `2.2–2.3` (`f447–f547`) và gắn cờ `[NEEDS_EXTERNAL_SOURCE: Showcase3DReel]` để thay thế sau khi trích xuất bản render `30fps CFR` từ repo nguồn bên ngoài.

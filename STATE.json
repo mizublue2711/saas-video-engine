@@ -68,7 +68,130 @@
         "visualQaPassed": true
       },
       "updatedAt": "2026-12-25T07:31:33.176309+00:00"
+    },
+    "track_b_fframes_hud": {
+      "task": "TRACK_B_FFRAMES_VECTOR_HUD_AND_TRANSITIONS",
+      "windowRole": "Window_2_Fframes_Vector_Builder",
+      "actor": "An_Antigravity_Worker",
+      "status": "VERIFIED",
+      "workspaceRoot": "pipelines/fframes/showreel_2026_hud",
+      "remotionAssetsOut": "public/assets/showreel_2026/fframes_clips",
+      "commitSha": "2e1e0e0",
+      "pilotBaselineCommit": "57ff7b9",
+      "pilotBaselineClip": "public/assets/showreel_2026/fframes_clips/ff_01_vector_hud.mp4",
+      "encodingStandard": "lossless PNG -> libx264 -preset slow -crf 17 -r 30 -g 15 -keyint_min 15 -pix_fmt yuv420p -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart",
+      "forbiddenPathsRespected": [
+        "src/",
+        "public/assets/showreel_2026/staged_clips/"
+      ],
+      "checks": {
+        "fframesInspectAllFrames": {
+          "ff_02_shutter_liveview": "checked 120 frames: no problems found",
+          "ff_03_machine_telemetry": "checked 180 frames: no problems found",
+          "ff_04_convergence_wireframe": "checked 90 frames: no problems found"
+        },
+        "ffprobeAllPassed": true,
+        "visualQaPassed": true,
+        "deterministicOnly": true,
+        "noInstantOrUnseededRand": true
+      },
+      "clips": [
+        {
+          "file": "public/assets/showreel_2026/fframes_clips/ff_02_shutter_liveview.mp4",
+          "sceneSource": "pipelines/fframes/showreel_2026_hud/src/scenes/nhip1_shutter_liveview_hud.rs",
+          "description": "Nhip 1 camera live-view viewfinder HUD, shutter iris, 16 radial rays (#00E5FF), fframes::captions THE HAND & THE TRIGGER",
+          "sizeBytes": 811616,
+          "durationSec": 4.0,
+          "frameCount": 120,
+          "ffprobe": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "4.000000",
+            "nb_frames": "120"
+          }
+        },
+        {
+          "file": "public/assets/showreel_2026/fframes_clips/ff_03_machine_telemetry.mp4",
+          "sceneSource": "pipelines/fframes/showreel_2026_hud/src/scenes/nhip3_machine_telemetry.rs",
+          "description": "Nhip 3 high-speed telemetry ruler & 7 transient-hit milestones (GEARBOX -> INTERFEROMETER -> TRENT 970 -> TOKAMAK -> SCB-6119 -> L1..L10 -> VIBEPATH)",
+          "sizeBytes": 1867223,
+          "durationSec": 6.0,
+          "frameCount": 180,
+          "ffprobe": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "6.000000",
+            "nb_frames": "180"
+          }
+        },
+        {
+          "file": "public/assets/showreel_2026/fframes_clips/ff_04_convergence_wireframe.mp4",
+          "sceneSource": "pipelines/fframes/showreel_2026_hud/src/scenes/nhip4_convergence_wireframe.rs",
+          "description": "Nhip 4 geometric perspective convergence wireframe locking dual 16:10 Desktop + 9:19.5 Mobile stages",
+          "sizeBytes": 963458,
+          "durationSec": 3.0,
+          "frameCount": 90,
+          "ffprobe": {
+            "codec_name": "h264",
+            "profile": "High",
+            "width": 1920,
+            "height": 1080,
+            "pix_fmt": "yuv420p",
+            "color_range": "tv",
+            "color_space": "bt709",
+            "r_frame_rate": "30/1",
+            "avg_frame_rate": "30/1",
+            "duration": "3.000000",
+            "nb_frames": "90"
+          }
+        }
+      ],
+      "updatedAt": "2026-12-25T07:33:44.829819+00:00"
+    },
+    "storyboard_2026": {
+      "task": "SURVEY_AND_DRAFT_SHOWREEL_2026_STORYBOARD",
+      "actor": "An_Antigravity_Worker",
+      "status": "DRAFT_READY_FOR_REVIEW",
+      "storyboardPath": "docs/storyboards/showreel-2026.storyboard.md",
+      "indexPath": "docs/YEAR_END_RECAP_INDEX.md",
+      "audioSsot": "public/assets/showreel_2026/staged_clips/audio_analysis_report.json",
+      "audioTrack": "public/audio/sfx/In the palm of a hand.mp3",
+      "plan": "plan_a_rapid_60s",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "durationInFrames": 1787,
+      "durationSec": 59.568,
+      "shotCount": 34,
+      "beatTotals": {
+        "nhip1_the_hand_and_trigger": 399,
+        "nhip2_canvas_to_human_stories": 426,
+        "nhip3_inside_the_machine": 468,
+        "nhip4_in_the_palm_live_reality": 494
+      },
+      "externalSourceGaps": [
+        "Showcase3DReel / Showcase3DReelScene (not present in saas-video-engine/src/; AveUiDissectionLayer used as verified baseline)"
+      ],
+      "pendingTranscodes": [
+        "public/assets/showreel_2026/new-normal-vegan/pass_b_clean/01_intro_spring.mp4 (60fps -> 30fps CFR)",
+        "public/assets/showreel_2026/new-normal-vegan/pass_b_clean/02_summer.mp4 (60fps -> 30fps CFR)",
+        "public/assets/showreel_2026/new-normal-vegan/pass_b_clean/03_autumn.mp4 (optional, 60fps -> 30fps CFR)"
+      ],
+      "updatedAt": "2026-12-25T09:40:00Z"
     }
   },
-  "lastModified": "2026-12-25T07:31:33.176309+00:00"
+  "lastModified": "2026-12-25T09:40:00Z"
 }

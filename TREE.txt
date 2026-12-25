@@ -12,7 +12,11 @@
 │   │   ├── magicswap-automation-48h.storyboard.md
 │   │   ├── puffy-master-commercial.storyboard.md
 │   │   ├── puffy.storyboard.md
+│   │   ├── showreel-2026.storyboard.md
 │   │   └── wemade-anipang3.storyboard.md
+│   ├── Walkthrough/
+│   │   ├── Walkthrough — Track A- Remotion UI Dissection & Media Prep.pdf
+│   │   └── Walkthrough — Track B- fframes Vector HUD & Transitions.pdf
 │   └── YEAR_END_RECAP_INDEX.md
 ├── examples/
 │   ├── scr/
@@ -111,9 +115,18 @@
 │           │       ├── JetBrainsMono-Medium.ttf
 │           │       └── JetBrainsMono-Regular.ttf
 │           ├── src/
+│           │   ├── bin/
+│           │   │   ├── ff_02_shutter_liveview.rs
+│           │   │   ├── ff_03_machine_telemetry.rs
+│           │   │   └── ff_04_convergence_wireframe.rs
 │           │   ├── scenes/
+│           │   │   ├── common.rs
 │           │   │   ├── hook_vector_hud.rs
-│           │   │   └── mod.rs
+│           │   │   ├── mod.rs
+│           │   │   ├── nhip1_shutter_liveview_hud.rs
+│           │   │   ├── nhip3_machine_telemetry.rs
+│           │   │   └── nhip4_convergence_wireframe.rs
+│           │   ├── lib.rs
 │           │   └── main.rs
 │           ├── target/
 │           │   ├── release/
@@ -864,6 +877,13 @@
 │           │   │   │   │           ├── stderr
 │           │   │   │   │           └── stdout
 │           │   │   │   ├── fframes/
+│           │   │   │   │   ├── 0198765d160314f8/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── build-script-build-script-build
+│           │   │   │   │   │       ├── build-script-build-script-build.json
+│           │   │   │   │   │       ├── dep-build-script-build-script-build
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-build-script-build-script-build
 │           │   │   │   │   ├── 0acd8ece11e04396/
 │           │   │   │   │   │   └── fingerprint/
 │           │   │   │   │   │       ├── build-script-build-script-build
@@ -871,6 +891,15 @@
 │           │   │   │   │   │       ├── dep-build-script-build-script-build
 │           │   │   │   │   │       ├── invoked.timestamp
 │           │   │   │   │   │       └── output-build-script-build-script-build
+│           │   │   │   │   ├── 16820b2a0e9fa2b7/
+│           │   │   │   │   │   ├── fingerprint/
+│           │   │   │   │   │   │   ├── run-build-script-build-script-build
+│           │   │   │   │   │   │   └── run-build-script-build-script-build.json
+│           │   │   │   │   │   └── run/
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── root-output
+│           │   │   │   │   │       ├── stderr
+│           │   │   │   │   │       └── stdout
 │           │   │   │   │   ├── 61987406cde62ab1/
 │           │   │   │   │   │   ├── fingerprint/
 │           │   │   │   │   │   │   ├── run-build-script-build-script-build
@@ -880,6 +909,13 @@
 │           │   │   │   │   │       ├── root-output
 │           │   │   │   │   │       ├── stderr
 │           │   │   │   │   │       └── stdout
+│           │   │   │   │   ├── 646347a124443749/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-fframes
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-fframes
+│           │   │   │   │   │       ├── lib-fframes.json
+│           │   │   │   │   │       └── output-lib-fframes
 │           │   │   │   │   ├── 704893a72473b061/
 │           │   │   │   │   │   └── fingerprint/
 │           │   │   │   │   │       ├── build-script-build-script-build
@@ -2373,10 +2409,45 @@
 │           │   │   │   │           ├── lib-shlex.json
 │           │   │   │   │           └── output-lib-shlex
 │           │   │   │   ├── showreel_2026_hud/
+│           │   │   │   │   ├── 0087872c6ec7bbea/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── bin-showreel_2026_hud
+│           │   │   │   │   │       ├── bin-showreel_2026_hud.json
+│           │   │   │   │   │       ├── dep-bin-showreel_2026_hud
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-bin-showreel_2026_hud
+│           │   │   │   │   ├── 0b433f5432ebd674/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── bin-ff_04_convergence_wireframe
+│           │   │   │   │   │       ├── bin-ff_04_convergence_wireframe.json
+│           │   │   │   │   │       ├── dep-bin-ff_04_convergence_wireframe
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-bin-ff_04_convergence_wireframe
+│           │   │   │   │   ├── 3878a62ea0692a7c/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── bin-ff_03_machine_telemetry
+│           │   │   │   │   │       ├── bin-ff_03_machine_telemetry.json
+│           │   │   │   │   │       ├── dep-bin-ff_03_machine_telemetry
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-bin-ff_03_machine_telemetry
 │           │   │   │   │   ├── 4fc7fdaa3083cafe/
 │           │   │   │   │   │   └── fingerprint/
 │           │   │   │   │   │       ├── invoked.timestamp
 │           │   │   │   │   │       └── output-bin-showreel_2026_hud
+│           │   │   │   │   ├── 68b88a950487b8c7/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── dep-lib-showreel_2026_hud
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       ├── lib-showreel_2026_hud
+│           │   │   │   │   │       ├── lib-showreel_2026_hud.json
+│           │   │   │   │   │       └── output-lib-showreel_2026_hud
+│           │   │   │   │   ├── bb5519782a72b2c5/
+│           │   │   │   │   │   └── fingerprint/
+│           │   │   │   │   │       ├── bin-ff_02_shutter_liveview
+│           │   │   │   │   │       ├── bin-ff_02_shutter_liveview.json
+│           │   │   │   │   │       ├── dep-bin-ff_02_shutter_liveview
+│           │   │   │   │   │       ├── invoked.timestamp
+│           │   │   │   │   │       └── output-bin-ff_02_shutter_liveview
 │           │   │   │   │   └── c41bf695d5f677fb/
 │           │   │   │   │       └── fingerprint/
 │           │   │   │   │           ├── bin-showreel_2026_hud
@@ -3086,6 +3157,12 @@
 │           │   │   ├── .cargo-artifact-lock
 │           │   │   ├── .cargo-build-lock
 │           │   │   ├── .cargo-lock
+│           │   │   ├── ff_02_shutter_liveview
+│           │   │   ├── ff_02_shutter_liveview.d
+│           │   │   ├── ff_03_machine_telemetry
+│           │   │   ├── ff_03_machine_telemetry.d
+│           │   │   ├── ff_04_convergence_wireframe
+│           │   │   ├── ff_04_convergence_wireframe.d
 │           │   │   ├── showreel_2026_hud
 │           │   │   └── showreel_2026_hud.d
 │           │   ├── .rustc_info.json
@@ -3148,7 +3225,46 @@
 │   │   │       └── saas-demo-logo.svg
 │   │   └── showreel_2026/
 │   │       ├── fframes_clips/
-│   │       │   └── ff_01_vector_hud.mp4
+│   │       │   ├── ff_01_vector_hud.mp4
+│   │       │   ├── ff_02_shutter_liveview.mp4
+│   │       │   ├── ff_03_machine_telemetry.mp4
+│   │       │   └── ff_04_convergence_wireframe.mp4
+│   │       ├── new-normal-vegan/
+│   │       │   ├── isolated/
+│   │       │   │   ├── spring_food_dropping_alpha_30fps.mov
+│   │       │   │   ├── spring_food_dropping_dark_30fps.mp4
+│   │       │   │   ├── spring_loop_360_alpha_30fps.mov
+│   │       │   │   ├── spring_loop_360_dark_30fps.mp4
+│   │       │   │   ├── spring_motion_end_alpha_30fps.mov
+│   │       │   │   ├── spring_motion_end_dark_30fps.mp4
+│   │       │   │   ├── summer_ingredients_dropping_alpha_30fps.mov
+│   │       │   │   ├── summer_ingredients_dropping_dark_30fps.mp4
+│   │       │   │   ├── summer_vegan_bowl_turntable_alpha_30fps.mov
+│   │       │   │   ├── summer_vegan_bowl_turntable_dark_30fps.mp4
+│   │       │   │   ├── winter_cooking_pot_turntable_alpha_30fps.mov
+│   │       │   │   ├── winter_cooking_pot_turntable_dark_30fps.mp4
+│   │       │   │   ├── winter_ingredients_dropping_wine_alpha_30fps.mov
+│   │       │   │   ├── winter_ingredients_dropping_wine_dark_30fps.mp4
+│   │       │   │   ├── winter_wine_pouring_pot_alpha_30fps.mov
+│   │       │   │   └── winter_wine_pouring_pot_dark_30fps.mp4
+│   │       │   ├── pass_a_editorial/
+│   │       │   │   ├── 01_intro_spring.mp4
+│   │       │   │   ├── 02_summer.mp4
+│   │       │   │   ├── 03_autumn.mp4
+│   │       │   │   ├── 04_winter.mp4
+│   │       │   │   └── 05_ui_corridor_blog.mp4
+│   │       │   ├── pass_b_clean/
+│   │       │   │   ├── 01_intro_spring.mp4
+│   │       │   │   ├── 02_summer.mp4
+│   │       │   │   ├── 03_autumn.mp4
+│   │       │   │   └── 04_winter.mp4
+│   │       │   ├── qa/
+│   │       │   │   ├── qa_part1_isolated_grid.png
+│   │       │   │   ├── qa_pass_a_keyframes.png
+│   │       │   │   ├── qa_pass_b_keyframes.png
+│   │       │   │   └── verification_report.json
+│   │       │   ├── MASTER_CLEAN_1080p60.mp4
+│   │       │   └── MASTER_SHOWCASE_1080p60.mp4
 │   │       ├── qa_sheets/
 │   │       │   ├── showreel_candidates_overview.png
 │   │       │   └── staged_clips_qa.png
@@ -3156,14 +3272,24 @@
 │   │           ├── _transcode_log.json
 │   │           ├── ac_landing_tour.mp4
 │   │           ├── ac_showcase_playground_flipbook.mp4
+│   │           ├── aniara_s09_v2v_trimmed_30fps.mp4
+│   │           ├── aniara_v3_s02b_30fps.mp4
+│   │           ├── aniara_v3_s03_30fps.mp4
+│   │           ├── aniara_v3_s03b_30fps.mp4
+│   │           ├── aniara_vid_s05b1_30fps.mp4
+│   │           ├── aniara_vid_s05b2_30fps.mp4
+│   │           ├── aniara_vid_s05c_30fps.mp4
 │   │           ├── anipang3_water_ad_30s.mp4
 │   │           ├── audio_analysis_report.json
 │   │           ├── candidates_index.json
 │   │           ├── candidates_web_supplement.json
 │   │           ├── Chai_Communication_Meritz_Partners_24fps.mp4
+│   │           ├── chai_meritz_partners_30fps.mp4
 │   │           ├── Crabit_Korea_Commercial_1080p.mp4
+│   │           ├── crabit_korea_commercial_30fps.mp4
 │   │           ├── manifest.json
 │   │           ├── MAP 3D.mov.mp4
+│   │           ├── map_3d_flyover_30fps.mp4
 │   │           ├── model3d_holographiccore.mp4
 │   │           ├── model3d_kinematic_differential_gearbox.mp4
 │   │           ├── model3d_optical_bench_interferometer.mp4
@@ -3183,6 +3309,7 @@
 │   │           ├── transcoded_puffy_cinematic_tour_360.mp4
 │   │           ├── transcoded_vibepath_saigon_landing.mp4
 │   │           ├── web_auto_banner_showcase.mp4
+│   │           ├── web_auto_video_engine_tour_30fps.mp4
 │   │           ├── web_new_normal_vegan.mp4
 │   │           └── web_webapp_presentation.mp4
 │   ├── audio/
@@ -3256,6 +3383,22 @@
 │   ├── data/
 │   │   └── audio_beat_map.json
 │   ├── scenes/
+│   │   ├── showreel_2026/
+│   │   │   └── ui_layers/
+│   │   │       ├── adapted/
+│   │   │       │   ├── AgentWorkbenchTopology.tsx
+│   │   │       │   ├── BentoGridAdapted.tsx
+│   │   │       │   ├── BroadcastTimecodeHud.tsx
+│   │   │       │   ├── EditorialMixText.tsx
+│   │   │       │   ├── KeepsakeBannerData.ts
+│   │   │       │   ├── NleProcessSimulator.tsx
+│   │   │       │   ├── tokens.ts
+│   │   │       │   ├── VeganGlassLogo3D.tsx
+│   │   │       │   └── WorkflowSvgCanvas.tsx
+│   │   │       ├── AbeBannerDissectionLayer.tsx
+│   │   │       ├── AveUiDissectionLayer.tsx
+│   │   │       ├── index.ts
+│   │   │       └── NnvEditorialBreathLayer.tsx
 │   │   ├── templates/
 │   │   │   ├── SaaSMasterCommercialTemplate.tsx
 │   │   │   ├── TemplateAct01SlamHookStage.tsx
@@ -3289,5 +3432,6 @@
 ├── README.md
 ├── remotion.config.ts
 ├── sample_props.json
+├── STATE.json
 ├── TREE.txt
 └── tsconfig.json
