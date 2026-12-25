@@ -191,7 +191,82 @@
         "public/assets/showreel_2026/new-normal-vegan/pass_b_clean/03_autumn.mp4 (optional, 60fps -> 30fps CFR)"
       ],
       "updatedAt": "2026-12-25T09:40:00Z"
+    },
+    "experiment_slowmo_3d_geometric_bg": {
+      "task": "SWAP_HERO_3D_TO_BIONIC_DRAGON_IN_EXPERIMENT",
+      "actor": "An_Antigravity_Worker",
+      "status": "STILLS_READY_FOR_REVIEW",
+      "compositionId": "SlowMo3DGeometricBgExperiment",
+      "targetFile": "src/scenes/experiments/SlowMo3DGeometricBgExperiment.tsx",
+      "hero3D": "src/components/props-3d/BionicDragon3D.tsx",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "durationInFrames": 240,
+      "finalMp4Rendered": false,
+      "heroConfig": {
+        "scale": 0.85,
+        "cameraZ": 5.25,
+        "rotateXDeg": 20,
+        "spinYDegRange": [0, 180],
+        "primaryColor": "#FFFFFF",
+        "glowColor": "#00E5FF",
+        "glowIntensity": 2.4,
+        "undulationAmplitude": 0.75,
+        "dispersionRangePhase3": [0.0, 0.05],
+        "showMountFrame": false
+      },
+      "stills": [
+        "out/review_geometric_bg/f030_matrix.png",
+        "out/review_geometric_bg/f110_delaunay.png",
+        "out/review_geometric_bg/f165_transition.png",
+        "out/review_geometric_bg/f200_dual_plane_seam.png"
+      ],
+      "checks": {
+        "tscExitCode": 0,
+        "determinismGuardrailPassed": true,
+        "backgroundsIntact": true,
+        "framingVerifiedNoClip": true
+      },
+      "updatedAt": "2026-12-25T11:05:00Z"
+    },
+    "clayzo_motion_research": {
+      "task": "RESEARCH_CLAYZO_SKILLS_AND_BUILD_MOTION_PLAYBOOK",
+      "windowRole": "Window_Clayzo_Skill_Research",
+      "actor": "An_Antigravity_Worker",
+      "status": "VERIFIED",
+      "referenceRepo": "https://github.com/Clayzo/agent-skills",
+      "referenceSubpath": "skills/clayzo-animation-authoring/references/",
+      "localClonePath": "/tmp/clayzo-agent-skills",
+      "referencesRead": [
+        "art-direction.md",
+        "motion-fundamentals.md",
+        "motion-recipes.md",
+        "orbit-camera-25d.md",
+        "scene3d.md",
+        "custom-shaders.md",
+        "glass-refraction.md",
+        "reveals-and-masks.md",
+        "previewing-work.md",
+        "self-review.md"
+      ],
+      "deliverables": [
+        "docs/CLAYZO_MOTION_UPGRADE_PLAYBOOK.md",
+        "scripts/build_framesheet.py"
+      ],
+      "checks": {
+        "noProductionCodeTouched": true,
+        "pyCompilePassed": true,
+        "framesheetDirModeTestPassed": true,
+        "framesheetFileListModeTestPassed": true,
+        "framesheetVisualQaPassed": true,
+        "stateJsonValid": true,
+        "testOutputs": [
+          "out/review_geometric_bg/framesheet.png",
+          "/tmp/framesheet_explicit_test.png"
+        ]
+      },
+      "updatedAt": "2026-12-25T12:00:00Z"
     }
   },
-  "lastModified": "2026-12-25T09:40:00Z"
+  "lastModified": "2026-12-25T12:00:00Z"
 }
