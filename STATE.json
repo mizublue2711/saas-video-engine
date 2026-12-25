@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "projectRegistry": "saas-video-engine",
+  "showreel": "showreel-2026-plan-a",
+  "ssotReference": "docs/YEAR_END_RECAP_INDEX.md",
+  "audioSsot": "public/assets/showreel_2026/staged_clips/audio_analysis_report.json",
+  "tracks": {
+    "track_a_remotion_ui": {
+      "task": "TRACK_A_REMOTION_UI_DISSECTION_AND_PREP",
+      "windowRole": "Window_1_Remotion_UI_Builder",
+      "actor": "An_Antigravity_Worker",
+      "status": "VERIFIED",
+      "ssotReference": "docs/YEAR_END_RECAP_INDEX.md",
+      "audioSsot": "public/assets/showreel_2026/staged_clips/audio_analysis_report.json",
+      "forbiddenPathsRespected": [
+        "pipelines/fframes/",
+        "public/assets/showreel_2026/fframes_clips/",
+        "CAPITAL-RESOURCES/staging_inbox/conflicts/",
+        "src/data/audio_beat_map.json"
+      ],
+      "deliverables": {
+        "uiLayers": [
+          "src/scenes/showreel_2026/ui_layers/AveUiDissectionLayer.tsx",
+          "src/scenes/showreel_2026/ui_layers/AbeBannerDissectionLayer.tsx",
+          "src/scenes/showreel_2026/ui_layers/NnvEditorialBreathLayer.tsx",
+          "src/scenes/showreel_2026/ui_layers/index.ts"
+        ],
+        "adaptedCapitalComponents": [
+          "src/scenes/showreel_2026/ui_layers/adapted/tokens.ts",
+          "src/scenes/showreel_2026/ui_layers/adapted/NleProcessSimulator.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/BroadcastTimecodeHud.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/WorkflowSvgCanvas.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/AgentWorkbenchTopology.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/EditorialMixText.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/VeganGlassLogo3D.tsx",
+          "src/scenes/showreel_2026/ui_layers/adapted/KeepsakeBannerData.ts",
+          "src/scenes/showreel_2026/ui_layers/adapted/BentoGridAdapted.tsx"
+        ],
+        "stagedClips30fpsCfr": [
+          "public/assets/showreel_2026/staged_clips/web_auto_video_engine_tour_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_v3_s02b_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_v3_s03_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_v3_s03b_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_vid_s05b1_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_vid_s05b2_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_vid_s05c_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/aniara_s09_v2v_trimmed_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/chai_meritz_partners_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/crabit_korea_commercial_30fps.mp4",
+          "public/assets/showreel_2026/staged_clips/map_3d_flyover_30fps.mp4"
+        ]
+      },
+      "stills": [
+        "out/qa_stills/track_a/ave_shot1_f45.png",
+        "out/qa_stills/track_a/ave_shot2_f135.png",
+        "out/qa_stills/track_a/abe_unfold_f50.png",
+        "out/qa_stills/track_a/abe_flip_f115.png",
+        "out/qa_stills/track_a/nnv_breath_f75.png"
+      ],
+      "checks": {
+        "tscExitCode": 0,
+        "ffprobeAllPassed": true,
+        "s09TrimFrames": 142,
+        "s09DurationSec": 4.733333,
+        "filmGrainHiddenOnAveCapture": true,
+        "zeroHazardScanPassed": true,
+        "offthreadVideosAllMuted": true,
+        "visualQaPassed": true
+      },
+      "updatedAt": "2026-12-25T07:31:33.176309+00:00"
+    }
+  },
+  "lastModified": "2026-12-25T07:31:33.176309+00:00"
+}
