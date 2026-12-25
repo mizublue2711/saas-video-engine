@@ -207,12 +207,18 @@
         "scale": 0.85,
         "cameraZ": 5.25,
         "rotateXDeg": 20,
-        "spinYDegRange": [0, 180],
+        "spinYDegRange": [
+          0,
+          180
+        ],
         "primaryColor": "#FFFFFF",
         "glowColor": "#00E5FF",
         "glowIntensity": 2.4,
         "undulationAmplitude": 0.75,
-        "dispersionRangePhase3": [0.0, 0.05],
+        "dispersionRangePhase3": [
+          0.0,
+          0.05
+        ],
         "showMountFrame": false
       },
       "stills": [
@@ -266,7 +272,112 @@
         ]
       },
       "updatedAt": "2026-12-25T12:00:00Z"
+    },
+    "master_assembly_2026": {
+      "task": "PLAN_SHOWREEL_2026_MASTER_ARCHITECTURE",
+      "windowRole": "Window_Master_Planner",
+      "actor": "An_Antigravity_Worker",
+      "status": "PLAN_AWAITING_APPROVAL",
+      "planPath": "docs/plans/SHOWREEL_2026_MASTER_PLAN.md",
+      "storyboardPath": "docs/storyboards/showreel-2026.storyboard.md",
+      "audioSsot": "public/assets/showreel_2026/staged_clips/audio_analysis_report.json",
+      "targetComposition": "Showreel2026Master",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "durationInFrames": 1787,
+      "durationSec": 59.568,
+      "beatDurations": {
+        "beat1_hand_trigger": 399,
+        "beat2_canvas_stories": 426,
+        "beat3_inside_machine": 468,
+        "beat4_live_reality": 494
+      },
+      "aveReplacementVerified": {
+        "file": "public/assets/showreel_2026/staged_clips/ave_showcase_3d_reel_30fps.mp4",
+        "frameCount": 765,
+        "fps": 30,
+        "shot2_2_plannedRange": [
+          320,
+          370
+        ],
+        "shot2_2_sharperAlternative": [
+          335,
+          385
+        ],
+        "shot2_3_verifiedRange": [
+          510,
+          560
+        ],
+        "darkGapAvoided": [
+          465,
+          468
+        ]
+      },
+      "ff03SlicePlan": [
+        {
+          "shot": "3.1",
+          "milestone": "GEARBOX",
+          "startFrom": 0,
+          "endAt": 25
+        },
+        {
+          "shot": "3.2",
+          "milestone": "INTERFERO",
+          "startFrom": 25,
+          "endAt": 50
+        },
+        {
+          "shot": "3.3",
+          "milestone": "TRENT 970",
+          "startFrom": 50,
+          "endAt": 75
+        },
+        {
+          "shot": "3.4",
+          "milestone": "TOKAMAK",
+          "startFrom": 75,
+          "endAt": 100
+        },
+        {
+          "shot": "3.7",
+          "milestone": "SCB-6119",
+          "startFrom": 100,
+          "endAt": 125
+        },
+        {
+          "shot": "3.8",
+          "milestone": "L1..L10",
+          "startFrom": 125,
+          "endAt": 150
+        },
+        {
+          "shot": "3.10",
+          "milestone": "VIBEPATH",
+          "startFrom": 150,
+          "endAt": 180
+        }
+      ],
+      "pendingBatches": [
+        "batch_1_nnv_pass_b_60_to_30fps_cfr",
+        "batch_4_master_audio_plan_a_wav"
+      ],
+      "bionicDragonStatus": {
+        "presentInOut": "out/SlowMo3DGeometricBgExperiment.mp4",
+        "presentInStagedClips": false,
+        "slotDecisionPending": "Option A (keep 34 shots) / Option B (replace Shot 3.5) / Option C (insert Shot 3.5b)"
+      },
+      "criticalFindings": [
+        "PuffyMasterCommercial.mp4 and anipang3_water_ad_30s.mp4 carry embedded AAC 48kHz audio -> SilentPlate wrapper enforcing muted volume={0} is mandatory",
+        "MacBookPro3DStage.tsx videoSrc prop uses unsynced autoplay without delayRender -> Beat4 must pass screenTexture via useRemotionVideoTexture (delayRender/continueRender)"
+      ],
+      "forbiddenPathsRespected": [
+        "src/scenes/experiments/",
+        "src/components/props-3d/BionicDragon3D.tsx",
+        "src/Root.tsx",
+        "out/review_geometric_bg/"
+      ],
+      "updatedAt": "2026-12-25T12:50:20.162820Z"
     }
   },
-  "lastModified": "2026-12-25T12:00:00Z"
+  "lastModified": "2026-12-25T12:50:20.162820Z"
 }
