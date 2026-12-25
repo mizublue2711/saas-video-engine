@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-fframes = { version = "1.5.0", features = ["cli"] }
+fframes = { version = "1.5.0", features = ["cli", "captions"] }
 
 [profile.release]
 opt-level = 3
