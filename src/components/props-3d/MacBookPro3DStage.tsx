@@ -836,6 +836,7 @@ export const MacBookPro3DStage: React.FC<MacBookPro3DStageProps> = ({
             <mesh position={[0, -0.003, 0.016]} rotation={[Math.PI / 2, 0, 0]}>
               <planeGeometry args={[screenWidth, screenHeight]} />
               <meshStandardMaterial
+                key={activeTexture ? 'mac-mapped' : 'mac-unmapped'}
                 map={activeTexture || undefined}
                 color={activeTexture ? '#ffffff' : '#07080b'}
                 roughness={0.22}

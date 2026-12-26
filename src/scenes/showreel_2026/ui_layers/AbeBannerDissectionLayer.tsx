@@ -83,7 +83,7 @@ const PlacementFlipCard: React.FC<{
           backfaceVisibility: "hidden",
           borderRadius: 14,
           overflow: "hidden",
-          border: `1.5px solid ${spec.accentColor}`,
+          border: "1px solid rgba(255, 255, 255, 0.20)",
           backgroundColor: "#0A0C12",
           boxShadow: `0 22px 48px rgba(0,0,0,0.68), 0 0 24px ${spec.accentColor}33`,
           display: "flex",
@@ -123,7 +123,7 @@ const PlacementFlipCard: React.FC<{
             style={{
               position: "absolute",
               inset: 10,
-              border: `1px dashed ${spec.accentColor}99`,
+              border: "1px dashed rgba(255, 255, 255, 0.22)",
               borderRadius: 6,
               pointerEvents: "none",
             }}
@@ -136,7 +136,7 @@ const PlacementFlipCard: React.FC<{
               padding: "3px 8px",
               borderRadius: 6,
               backgroundColor: "rgba(7,7,8,0.86)",
-              border: `1px solid ${spec.accentColor}66`,
+              border: "1px solid rgba(255, 255, 255, 0.16)",
               fontFamily: SHOWREEL_FONTS.mono,
               fontSize: 10,
               color: SHOWREEL_PALETTE.textPrimary,
@@ -158,7 +158,7 @@ const PlacementFlipCard: React.FC<{
           padding: 16,
           background:
             "linear-gradient(155deg, rgba(16,18,28,0.98) 0%, rgba(8,9,14,0.98) 100%)",
-          border: `1.5px solid ${spec.accentColor}`,
+          border: "1px solid rgba(255, 255, 255, 0.20)",
           boxShadow: `0 22px 48px rgba(0,0,0,0.72), 0 0 28px ${spec.accentColor}44`,
           display: "flex",
           flexDirection: "column",
@@ -213,7 +213,7 @@ const PlacementFlipCard: React.FC<{
             padding: "5px 8px",
             borderRadius: 6,
             backgroundColor: "rgba(16,185,129,0.14)",
-            border: "1px solid rgba(16,185,129,0.45)",
+            border: "1px solid rgba(255, 255, 255, 0.18)",
             color: SHOWREEL_PALETTE.accentEmerald,
             fontSize: 10,
             textAlign: "center",
@@ -271,7 +271,7 @@ export const AbeBannerDissectionLayer: React.FC = () => {
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse at 35% 45%, rgba(83,34,255,0.16) 0%, rgba(7,7,8,0.92) 55%, #070708 100%)",
+            "radial-gradient(ellipse at 35% 45%, rgba(255,255,255,0.06) 0%, rgba(5,5,7,0.94) 58%, #050507 100%)",
         }}
       />
 
@@ -401,8 +401,8 @@ export const AbeBannerDissectionLayer: React.FC = () => {
                 backfaceVisibility: "hidden",
                 borderRadius: "20px 20px 10px 10px",
                 background:
-                  "linear-gradient(160deg, rgba(83,34,255,0.34) 0%, rgba(14,16,24,0.95) 100%)",
-                border: `1.5px solid ${SHOWREEL_PALETTE.accentLavender}88`,
+                  "linear-gradient(160deg, rgba(255,255,255,0.10) 0%, rgba(14,16,20,0.96) 100%)",
+                border: "1px solid rgba(255, 255, 255, 0.18)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -431,7 +431,7 @@ export const AbeBannerDissectionLayer: React.FC = () => {
                   fontSize: 11,
                   padding: "5px 10px",
                   borderRadius: 999,
-                  border: `1px solid ${SHOWREEL_PALETTE.accentCyan}`,
+                  border: "1px solid rgba(255, 255, 255, 0.24)",
                   color: SHOWREEL_PALETTE.accentCyan,
                 }}
               >

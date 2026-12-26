@@ -1,0 +1,40 @@
+[package]
+name = "motion_folio_arm_hook"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+# `3d`: `fframes::three_d`; `wgpu`: GPU 3D rendering
+fframes = { path = "/Users/macbookpro/PROJECTS/fframes/fframes", features = ["3d", "wgpu", "h264", "libav-agree-gpl", "videotoolbox"] }
+png = "0.18"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+fframes_skia_renderer = { path = "/Users/macbookpro/PROJECTS/fframes/fframes-skia-renderer", features = ["metal"] }
+
+[target.'cfg(not(any(target_os = "macos", target_arch = "wasm32")))'.dependencies]
+fframes_skia_renderer = { path = "/Users/macbookpro/PROJECTS/fframes/fframes-skia-renderer", features = ["vulkan", "wgpu"] }
+
+[features]
+default = ["renderer"]
+renderer = ["fframes/compile-time-svgtree", "fframes/cli"]
+
+[lib]
+crate-type = ["rlib"]
+name = "motion_folio_arm_hook"
+path = "src/lib.rs"
+doctest = false
+
+[[bin]]
+name = "motion_folio_arm_hook"
+path = "src/main.rs"
+required-features = ["renderer"]
+
+[[bin]]
+name = "arm_peek"
+path = "src/bin/arm_peek.rs"
+
+[profile.release]
+opt-level = 3
+incremental = true
+codegen-units = 16

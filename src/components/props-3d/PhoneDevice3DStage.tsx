@@ -17,6 +17,8 @@ export interface PhoneDevice3DStageProps {
   screenTexture?: THREE.Texture | null;
   /** Fallback color for screen display */
   screenColor?: string;
+  /** Optional screen self-illumination intensity (default: 0.2; >0.25 enables emissiveMap) */
+  screenEmissive?: number;
   /** Metal bezel / chassis color */
   bezelColor?: string;
   /** Enable subtle floating elevation and tilt physics */
@@ -60,6 +62,7 @@ export const PhoneDevice3DStage: React.FC<PhoneDevice3DStageProps> = ({
   progress = 0,
   screenTexture = null,
   screenColor = '#0b0c10',
+  screenEmissive = 0.2,
   bezelColor = '#1a1c23',
   floating = true,
   pbr,
@@ -92,8 +95,17 @@ export const PhoneDevice3DStage: React.FC<PhoneDevice3DStageProps> = ({
   }, [phoneWidth, phoneHeight, phoneDepth, cornerRadius]);
 
   const screenGeometry = useMemo(() => {
-    const shape = createRoundedRectShape(phoneWidth - 0.06, phoneHeight - 0.06, cornerRadius - 0.02);
-    return new THREE.ShapeGeometry(shape);
+    const sw = phoneWidth - 0.06;
+    const sh = phoneHeight - 0.06;
+    const shape = createRoundedRectShape(sw, sh, cornerRadius - 0.02);
+    const geo = new THREE.ShapeGeometry(shape);
+    // Normalize ShapeGeometry UVs from world-space [-w/2, w/2] into [0, 1] so textures fit full screen
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i += 1) {
+      uv.setXY(i, (uv.getX(i) + sw / 2) / sw, (uv.getY(i) + sh / 2) / sh);
+    }
+    uv.needsUpdate = true;
+    return geo;
   }, [phoneWidth, phoneHeight, cornerRadius]);
 
   const glassGeometry = useMemo(() => {
@@ -133,12 +145,14 @@ export const PhoneDevice3DStage: React.FC<PhoneDevice3DStageProps> = ({
           position={[0, 0, phoneDepth / 2 + 0.016]}
         >
           <meshStandardMaterial
+            key={screenTexture ? 'phone-mapped' : 'phone-unmapped'}
             map={screenTexture || undefined}
             color={screenTexture ? '#ffffff' : screenColor}
-            roughness={0.3}
-            metalness={0.05}
-            emissive={screenTexture ? '#111115' : screenColor}
-            emissiveIntensity={0.2}
+            roughness={0.26}
+            metalness={0.04}
+            emissive={screenTexture ? (screenEmissive > 0.25 ? '#ffffff' : '#111115') : screenColor}
+            emissiveMap={screenTexture && screenEmissive > 0.25 ? screenTexture : undefined}
+            emissiveIntensity={screenEmissive}
           />
         </mesh>
 

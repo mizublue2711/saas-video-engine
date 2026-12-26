@@ -1,0 +1,1068 @@
+//! Six-axis industrial robot arm with a camera eye on its gripper and analytic IK.
+//! Adapted to matte obsidian armor (`#12141A` / `#1A1D24`), silver joints (`#E2E8F0`),
+//! subtle `#5322ff` accent trim rings, and a `#5322ff` eye strobe during the nervous panic beat.
+
+use std::f32::consts::{FRAC_PI_2, PI, TAU};
+
+use fframes::three_d::*;
+
+pub const BASE_H: f32 = 0.45;
+pub const J2_UP: f32 = 0.42;
+pub const A1: f32 = 0.16;
+pub const L2: f32 = 1.05;
+pub const A3: f32 = 0.12;
+pub const L3: f32 = 1.0;
+pub const J4_AT: f32 = 0.62;
+pub const J6_OFFSET: f32 = 0.15;
+pub const GRIP: f32 = 0.24;
+pub const TIP: f32 = J6_OFFSET + GRIP;
+pub const OPEN: f32 = 0.12;
+const EYE: Vec3 = Vec3::new(0.0, 0.068, 0.1);
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Joints {
+    pub q: [f32; 6],
+}
+
+impl Joints {
+    pub fn lerp(&self, other: &Joints, t: f32) -> Joints {
+        Joints {
+            q: std::array::from_fn(|i| self.q[i] + (other.q[i] - self.q[i]) * t),
+        }
+    }
+
+    pub fn add(&self, offsets: [f32; 6]) -> Joints {
+        Joints {
+            q: std::array::from_fn(|i| self.q[i] + offsets[i]),
+        }
+    }
+}
+
+fn chain(q: &Joints) -> [Mat4; 6] {
+    [
+        Mat4::from_translation(vec3(0.0, BASE_H, 0.0)) * Mat4::from_rotation_y(q.q[0]),
+        Mat4::from_translation(vec3(0.0, J2_UP, A1)) * Mat4::from_rotation_x(q.q[1]),
+        Mat4::from_translation(vec3(0.0, L2, 0.0)) * Mat4::from_rotation_x(q.q[2]),
+        Mat4::from_translation(vec3(0.0, A3, J4_AT)) * Mat4::from_rotation_z(q.q[3]),
+        Mat4::from_translation(vec3(0.0, 0.0, L3 - J4_AT)) * Mat4::from_rotation_x(q.q[4]),
+        Mat4::from_translation(vec3(0.0, 0.0, J6_OFFSET)) * Mat4::from_rotation_z(q.q[5]),
+    ]
+}
+
+pub fn flange(q: &Joints) -> Mat4 {
+    chain(q).iter().fold(Mat4::IDENTITY, |m, j| m * *j)
+}
+
+pub fn tip(q: &Joints) -> Mat4 {
+    flange(q) * Mat4::from_translation(vec3(0.0, 0.0, GRIP))
+}
+
+pub fn eye(q: &Joints) -> Vec3 {
+    flange(q).transform_point3(EYE)
+}
+
+fn unwrap(a: f32, near: f32) -> f32 {
+    a + ((near - a) / TAU).round() * TAU
+}
+
+pub fn solve(position: Vec3, rotation: Quat, hint: &Joints) -> Joints {
+    let axis = rotation * Vec3::Z;
+    let wrist = position - axis * TIP;
+    let q1 = unwrap(wrist.x.atan2(wrist.z), hint.q[0]);
+    let r = (wrist.x * wrist.x + wrist.z * wrist.z).sqrt() - A1;
+    let h = wrist.y - (BASE_H + J2_UP);
+    let l3 = (L3 * L3 + A3 * A3).sqrt();
+    let phi = A3.atan2(L3);
+    let d = (r * r + h * h).sqrt().clamp(0.05, L2 + l3 - 1e-3);
+    let gamma = h.atan2(r);
+    let psi = ((L2 * L2 + d * d - l3 * l3) / (2.0 * L2 * d))
+        .clamp(-1.0, 1.0)
+        .acos();
+    let theta2 = gamma + psi;
+    let elbow = Vec2::new(L2 * theta2.cos(), L2 * theta2.sin());
+    let theta3 = (h - elbow.y).atan2(r - elbow.x) - phi;
+    let q2 = FRAC_PI_2 - theta2;
+    let q3 = -theta3 - q2;
+
+    let r3 = Quat::from_rotation_y(q1) * Quat::from_rotation_x(q2 + q3);
+    let m = r3.inverse() * rotation;
+    let z = m * Vec3::Z;
+    let b = z.z.clamp(-1.0, 1.0).acos();
+    let candidates: Vec<(f32, f32)> = if b.sin().abs() < 1e-4 {
+        vec![(hint.q[3], if z.z > 0.0 { 0.0 } else { PI })]
+    } else {
+        let a = z.x.atan2(-z.y);
+        vec![(a, b), (a + PI, -b)]
+    };
+    let mut best: Option<(f32, Joints)> = None;
+    for (a, b) in candidates {
+        let a = unwrap(a, hint.q[3]);
+        let n = (Quat::from_rotation_z(a) * Quat::from_rotation_x(b)).inverse() * m;
+        let x = n * Vec3::X;
+        let c = unwrap(x.y.atan2(x.x), hint.q[5]);
+        let joints = Joints {
+            q: [q1, q2, q3, a, b, c],
+        };
+        let cost =
+            (a - hint.q[3]).abs() + 0.5 * (c - hint.q[5]).abs() + 0.3 * (b - hint.q[4]).abs();
+        if best.as_ref().is_none_or(|(best_cost, _)| cost < *best_cost) {
+            best = Some((cost, joints));
+        }
+    }
+    best.map(|(_, j)| j).expect("a wrist solution")
+}
+
+pub fn tool_down(fingers: Vec3) -> Quat {
+    frame(fingers, Vec3::NEG_Y)
+}
+
+pub fn frame(x: Vec3, z: Vec3) -> Quat {
+    let z = z.normalize();
+    let y = z.cross(x).normalize();
+    let x = y.cross(z);
+    Quat::from_mat3(&Mat3::from_cols(x, y, z))
+}
+
+pub fn looking(look: Vec3, roll: f32) -> Quat {
+    let z = look.normalize();
+    let side = Vec3::Y.cross(z).normalize_or(Vec3::X);
+    Quat::from_axis_angle(z, roll) * frame(side, z)
+}
+
+pub struct Arm {
+    joints: [NodeId; 6],
+    fingers: [NodeId; 2],
+    spring_body: NodeId,
+    spring_rod: NodeId,
+    status: NodeId,
+    sensor_bar: NodeId,
+    eye_ring: NodeId,
+    ring: NodeId,
+    iris: NodeId,
+    lid: NodeId,
+    eye_light: NodeId,
+    beam: NodeId,
+    ring_light: NodeId,
+}
+
+const EYE_COLOR: u32 = 0xe2e8f0;
+const RING_ACCENT: u32 = 0x5322ff;
+const PANIC_COLOR: u32 = 0x5322ff;
+
+/// The lights and facial state of the robot.
+#[derive(Debug, Clone, Copy)]
+pub struct Expression {
+    pub ring: f32,
+    pub status: f32,
+    pub eye: f32,
+    pub lid: f32,
+    pub beam: f32,
+    /// `0.0` = calm silver, `1.0` = nervous bright-white strobe.
+    pub panic: f32,
+}
+
+pub struct Palette {
+    pub white: Material,
+    pub graphite: Material,
+    pub chrome: Material,
+    pub rubber: Material,
+    pub dark: Material,
+    pub accent: Material,
+    pub glass: Material,
+}
+
+impl Palette {
+    pub fn new() -> Self {
+        Self {
+            white: Material::standard(0x161922).roughness(0.58).metalness(0.18),
+            graphite: Material::metal(0x12141a, 0.44),
+            chrome: Material::metal(0xe2e8f0, 0.12),
+            rubber: Material::standard(0x0b0d11).roughness(0.85),
+            dark: Material::metal(0x0b0d11, 0.55),
+            accent: Material::standard(0x5322ff).roughness(0.32),
+            glass: Material::standard(0x050507)
+                .roughness(0.03)
+                .clearcoat(1.0)
+                .env_intensity(1.8),
+        }
+    }
+}
+
+impl Default for Palette {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+pub fn hull(circles: &[(Vec2, f32)]) -> Vec<Vec2> {
+    let mut points = Vec::new();
+    for &(c, r) in circles {
+        for i in 0..48 {
+            let a = i as f32 / 48.0 * TAU;
+            points.push(c + Vec2::new(a.cos(), a.sin()) * r);
+        }
+    }
+    points.sort_by(|a, b| a.x.total_cmp(&b.x).then(a.y.total_cmp(&b.y)));
+    let cross = |o: Vec2, a: Vec2, b: Vec2| (a - o).perp_dot(b - o);
+    let mut lower: Vec<Vec2> = Vec::new();
+    for &p in &points {
+        while lower.len() >= 2 && cross(lower[lower.len() - 2], lower[lower.len() - 1], p) <= 0.0 {
+            lower.pop();
+        }
+        lower.push(p);
+    }
+    let mut upper: Vec<Vec2> = Vec::new();
+    for &p in points.iter().rev() {
+        while upper.len() >= 2 && cross(upper[upper.len() - 2], upper[upper.len() - 1], p) <= 0.0 {
+            upper.pop();
+        }
+        upper.push(p);
+    }
+    lower.pop();
+    upper.pop();
+    lower.extend(upper);
+    lower
+}
+
+fn side_plate(shape: &[Vec2], thickness: f32, bevel: f32, x: f32) -> Geometry {
+    let flipped: Vec<Vec2> = shape.iter().map(|p| Vec2::new(-p.x, p.y)).collect();
+    Geometry::extrude(&flipped, thickness, bevel)
+        .rotate_y(deg(90.0))
+        .translate(x, 0.0, 0.0)
+}
+
+fn axle(radius: f32, length: f32, x: f32, y: f32, z: f32) -> Geometry {
+    Geometry::cylinder(radius, radius, length, 48)
+        .rotate_z(deg(90.0))
+        .translate(x, y, z)
+}
+
+fn rod(radius: f32, length: f32, center: Vec3, axis: Vec3, segments: u32) -> Geometry {
+    Geometry::cylinder(radius, radius, length, segments)
+        .rotate(Quat::from_rotation_arc(Vec3::Y, axis))
+        .translate(center.x, center.y, center.z)
+}
+
+fn bolt_circle(count: u32, radius: f32, bolt: f32, center: Vec3, normal: Vec3) -> Geometry {
+    let head = Geometry::merge([
+        Geometry::cylinder(bolt * 1.35, bolt * 1.35, bolt * 0.25, 16).translate(
+            0.0,
+            bolt * 0.12,
+            0.0,
+        ),
+        Geometry::cylinder(bolt, bolt, bolt * 0.8, 6).translate(0.0, bolt * 0.62, 0.0),
+    ]);
+    let to_normal = Quat::from_rotation_arc(Vec3::Y, normal);
+    Geometry::merge((0..count).map(|i| {
+        let a = i as f32 / count as f32 * TAU;
+        head.clone()
+            .translate(a.cos() * radius, 0.0, a.sin() * radius)
+            .rotate(to_normal)
+            .translate(center.x, center.y, center.z)
+    }))
+}
+
+fn fins(count: u32, radius: f32, from: Vec3, to: Vec3) -> Geometry {
+    let axis = (to - from).normalize_or(Vec3::Y);
+    let ring = Geometry::torus(radius, 0.008, 6, 40).rotate_x(deg(90.0));
+    let to_axis = Quat::from_rotation_arc(Vec3::Y, axis);
+    Geometry::merge((0..count).map(|i| {
+        let p = from.lerp(to, (i as f32 + 0.5) / count as f32);
+        ring.clone().rotate(to_axis).translate(p.x, p.y, p.z)
+    }))
+}
+
+fn conduit(path: &[Vec3], radius: f32) -> (Geometry, Geometry) {
+    let tube = Geometry::tube(path, radius, 14);
+    let mut rings = Vec::new();
+    let mut along = 0.0f32;
+    for w in path.windows(2) {
+        let (a, b) = (w[0], w[1]);
+        let len = a.distance(b);
+        let dir = (b - a).normalize_or(Vec3::Y);
+        let mut s = (0.035 - along).max(0.0);
+        while s < len {
+            let p = a + dir * s;
+            rings.push(
+                Geometry::torus(radius * 1.02, radius * 0.18, 6, 18)
+                    .rotate_x(deg(90.0))
+                    .rotate(Quat::from_rotation_arc(Vec3::Y, dir))
+                    .translate(p.x, p.y, p.z),
+            );
+            s += 0.035;
+        }
+        along = s - len;
+    }
+    (tube, Geometry::merge(rings))
+}
+
+fn badge(scene: &mut Scene, parent: NodeId, p: &Palette, at: Vec3, normal: Vec3, size: f32) {
+    let tri = Geometry::polygon(size, 3);
+    let to_normal = Quat::from_rotation_arc(Vec3::Z, normal);
+    let place = |g: Geometry, out: f32| {
+        g.rotate(to_normal).translate(
+            at.x + normal.x * out,
+            at.y + normal.y * out,
+            at.z + normal.z * out,
+        )
+    };
+    scene.add_to(
+        parent,
+        Node::mesh(place(Geometry::extrude(&tri, 0.003, 0.0), 0.0), p.dark.clone()),
+    );
+    scene.add_to(
+        parent,
+        Node::mesh(
+            place(
+                Geometry::extrude(&Geometry::polygon(size * 0.72, 3), 0.003, 0.0)
+                    .translate(0.0, -size * 0.03, 0.0),
+                0.002,
+            ),
+            p.accent.clone(),
+        ),
+    );
+}
+
+#[allow(clippy::too_many_arguments)]
+fn lettering(
+    scene: &mut Scene,
+    parent: NodeId,
+    material: &Material,
+    font: &[u8],
+    text: &str,
+    size: f32,
+    at: Vec3,
+    rotation: Quat,
+) {
+    if let Ok(g) = Geometry::text(font, text, size, 0.006, 0.0012) {
+        let c = g.bounds().center();
+        scene.add_to(
+            parent,
+            Node::mesh(
+                g.translate(-c.x, -c.y, 0.0)
+                    .rotate(rotation)
+                    .translate(at.x, at.y, at.z),
+                material.clone(),
+            ),
+        );
+    }
+}
+
+fn motor(
+    scene: &mut Scene,
+    parent: NodeId,
+    p: &Palette,
+    at: Vec3,
+    axis: Vec3,
+    radius: f32,
+    length: f32,
+) {
+    let to_axis = Quat::from_rotation_arc(Vec3::Y, axis);
+    let center = at + axis * (length * 0.5);
+    scene.add_to(
+        parent,
+        Node::mesh(
+            Geometry::cylinder(radius, radius, length, 48)
+                .rotate(to_axis)
+                .translate(center.x, center.y, center.z),
+            p.white.clone(),
+        ),
+    );
+    scene.add_to(
+        parent,
+        Node::mesh(
+            fins(
+                7,
+                radius + 0.004,
+                at + axis * (length * 0.15),
+                at + axis * (length * 0.75),
+            ),
+            p.graphite.clone(),
+        ),
+    );
+    let cap_at = at + axis * (length + 0.015);
+    scene.add_to(
+        parent,
+        Node::mesh(
+            Geometry::cylinder(radius * 0.92, radius * 0.92, 0.03, 48)
+                .rotate(to_axis)
+                .translate(cap_at.x, cap_at.y, cap_at.z),
+            p.graphite.clone(),
+        ),
+    );
+    scene.add_to(
+        parent,
+        Node::mesh(
+            bolt_circle(6, radius * 0.7, 0.008, at + axis * (length + 0.03), axis),
+            p.chrome.clone(),
+        ),
+    );
+    let side = if axis.y.abs() > 0.5 { Vec3::Z } else { Vec3::Y };
+    let plug_at = at + axis * (length * 0.85) + side * radius;
+    scene.add_to(
+        parent,
+        Node::mesh(
+            Geometry::rounded_box(0.05, 0.05, 0.05, 0.012, 2)
+                .translate(plug_at.x, plug_at.y, plug_at.z),
+            p.dark.clone(),
+        ),
+    );
+    let nut = at + axis * (length * 0.85) + side * (radius + 0.035);
+    scene.add_to(
+        parent,
+        Node::mesh(rod(0.016, 0.03, nut, side, 6), p.chrome.clone()),
+    );
+}
+
+impl Arm {
+    pub fn build(scene: &mut Scene, p: &Palette, font: &[u8]) -> Arm {
+        let base = scene.add(Node::group().named("base"));
+        scene.add_to(
+            base,
+            Node::mesh(
+                Geometry::rounded_box(1.0, 0.05, 1.0, 0.02, 3).translate(0.0, 0.025, 0.0),
+                p.graphite.clone(),
+            ),
+        );
+        let anchors = Geometry::merge(
+            [
+                (-1.0f32, -1.0f32),
+                (1.0, -1.0),
+                (-1.0, 1.0),
+                (1.0, 1.0),
+                (0.0, -1.0),
+                (0.0, 1.0),
+                (-1.0, 0.0),
+                (1.0, 0.0),
+            ]
+            .iter()
+            .map(|(x, z)| bolt_circle(1, 0.0, 0.026, vec3(x * 0.43, 0.05, z * 0.43), Vec3::Y)),
+        );
+        scene.add_to(base, Node::mesh(anchors, p.chrome.clone()));
+        let column = [
+            vec2(0.0, 0.05),
+            vec2(0.36, 0.05),
+            vec2(0.36, 0.09),
+            vec2(0.31, 0.13),
+            vec2(0.3, 0.37),
+            vec2(0.335, 0.405),
+            vec2(0.335, 0.45),
+            vec2(0.0, 0.45),
+        ];
+        scene.add_to(base, Node::mesh(Geometry::lathe(&column, 96), p.white.clone()));
+        let ribs = Geometry::merge((0..28).map(|i| {
+            let a = i as f32 / 28.0 * TAU;
+            Geometry::rounded_box(0.014, 0.2, 0.045, 0.005, 1)
+                .translate(0.0, 0.25, 0.3)
+                .rotate_y(a)
+        }));
+        scene.add_to(base, Node::mesh(ribs, p.graphite.clone()));
+        let ring = scene.add_to(
+            base,
+            Node::mesh(
+                Geometry::torus(0.336, 0.009, 8, 128)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.385, 0.0),
+                Material::standard(0x0b0d11).emissive(RING_ACCENT, 0.0),
+            ),
+        );
+        let ring_light = scene.add_to(
+            base,
+            Node::light(Light::point(RING_ACCENT, 0.0, 2.2)).at(0.0, 0.385, 0.0),
+        );
+
+        // ---- J1: the turret.
+        let j1 = scene.add_to(base, Node::group());
+        scene.add_to(
+            j1,
+            Node::mesh(
+                Geometry::cylinder(0.34, 0.345, 0.07, 96).translate(0.0, 0.035, 0.0),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            j1,
+            Node::mesh(
+                bolt_circle(16, 0.3, 0.011, vec3(0.0, 0.07, 0.0), Vec3::Y),
+                p.chrome.clone(),
+            ),
+        );
+        let cheek = hull(&[
+            (vec2(A1, J2_UP), 0.235),
+            (vec2(-0.08, 0.13), 0.22),
+            (vec2(0.18, 0.1), 0.2),
+        ]);
+        let inner = hull(&[(vec2(A1, J2_UP), 0.17), (vec2(-0.04, 0.16), 0.15)]);
+        for x in [-0.25f32, 0.25] {
+            scene.add_to(
+                j1,
+                Node::mesh(side_plate(&cheek, 0.09, 0.025, x), p.white.clone()),
+            );
+            scene.add_to(
+                j1,
+                Node::mesh(
+                    side_plate(&inner, 0.02, 0.006, x * 1.24),
+                    p.graphite.clone(),
+                ),
+            );
+        }
+        scene.add_to(
+            j1,
+            Node::mesh(
+                Geometry::rounded_box(0.42, 0.18, 0.44, 0.05, 3).translate(0.0, 0.13, 0.02),
+                p.white.clone(),
+            ),
+        );
+        let vents = Geometry::merge((0..6).map(|i| {
+            Geometry::rounded_box(0.22, 0.012, 0.01, 0.004, 1).translate(
+                0.0,
+                0.08 + i as f32 * 0.022,
+                0.245,
+            )
+        }));
+        scene.add_to(j1, Node::mesh(vents, p.dark.clone()));
+        motor(scene, j1, p, vec3(0.0, 0.1, -0.33), Vec3::Y, 0.1, 0.3);
+        motor(
+            scene,
+            j1,
+            p,
+            vec3(-0.33, J2_UP, A1),
+            Vec3::NEG_X,
+            0.125,
+            0.22,
+        );
+        scene.add_to(
+            j1,
+            Node::mesh(axle(0.2, 0.42, 0.0, J2_UP, A1), p.graphite.clone()),
+        );
+        for x in [-0.302f32, 0.302] {
+            scene.add_to(
+                j1,
+                Node::mesh(axle(0.12, 0.02, x, J2_UP, A1), p.chrome.clone()),
+            );
+            scene.add_to(
+                j1,
+                Node::mesh(
+                    bolt_circle(
+                        10,
+                        0.155,
+                        0.01,
+                        vec3(x * 1.03, J2_UP, A1),
+                        Vec3::X * x.signum(),
+                    ),
+                    p.chrome.clone(),
+                ),
+            );
+        }
+        badge(scene, j1, p, vec3(0.30, 0.17, -0.02), Vec3::X, 0.042);
+        lettering(
+            scene,
+            j1,
+            &p.dark,
+            font,
+            "26",
+            0.11,
+            vec3(-0.30, 0.18, -0.03),
+            Quat::from_rotation_y(-FRAC_PI_2),
+        );
+
+        // ---- J2: the upper arm.
+        let j2 = scene.add_to(j1, Node::group());
+        let beam = hull(&[(vec2(0.0, 0.0), 0.19), (vec2(0.0, L2), 0.15)]);
+        scene.add_to(
+            j2,
+            Node::mesh(side_plate(&beam, 0.3, 0.035, 0.0), p.white.clone()),
+        );
+        let panel = hull(&[(vec2(0.0, 0.25), 0.1), (vec2(0.0, L2 - 0.25), 0.08)]);
+        for x in [-0.155f32, 0.155] {
+            scene.add_to(
+                j2,
+                Node::mesh(side_plate(&panel, 0.016, 0.005, x), p.graphite.clone()),
+            );
+            let side = if x > 0.0 { FRAC_PI_2 } else { -FRAC_PI_2 };
+            lettering(
+                scene,
+                j2,
+                &p.chrome,
+                font,
+                "MOTION",
+                0.06,
+                vec3(x * 1.06, L2 * 0.52, 0.0),
+                Quat::from_rotation_y(side) * Quat::from_rotation_z(FRAC_PI_2),
+            );
+        }
+        scene.add_to(
+            j2,
+            Node::mesh(
+                Geometry::rounded_box(0.005, L2 * 0.52, 0.013, 0.002, 1).translate(
+                    0.165,
+                    L2 * 0.5,
+                    0.11,
+                ),
+                Material::standard(0x0b0d11).emissive(RING_ACCENT, 2.8),
+            ),
+        );
+        let cable: Vec<Vec3> = (0..=16)
+            .map(|i| {
+                let t = i as f32 / 16.0;
+                vec3(0.09, 0.08 + t * (L2 - 0.16), -0.2 - 0.05 * (t * PI).sin())
+            })
+            .collect();
+        let (hose, rings) = conduit(&cable, 0.024);
+        scene.add_to(j2, Node::mesh(hose, p.rubber.clone()));
+        scene.add_to(j2, Node::mesh(rings, p.rubber.clone()));
+        let cable2: Vec<Vec3> = cable.iter().map(|c| *c + vec3(-0.07, 0.0, 0.005)).collect();
+        scene.add_to(
+            j2,
+            Node::mesh(Geometry::tube(&cable2, 0.014, 12), p.dark.clone()),
+        );
+        let clamps = Geometry::merge((1..4).map(|i| {
+            Geometry::rounded_box(0.16, 0.03, 0.07, 0.01, 2).translate(
+                0.055,
+                0.08 + i as f32 * 0.25,
+                -0.2 - 0.05 * (i as f32 * 0.25 / 0.9 * PI).sin(),
+            )
+        }));
+        scene.add_to(j2, Node::mesh(clamps, p.chrome.clone()));
+        scene.add_to(
+            j2,
+            Node::mesh(axle(0.16, 0.36, 0.0, L2, 0.0), p.graphite.clone()),
+        );
+        for x in [-0.19f32, 0.19] {
+            scene.add_to(
+                j2,
+                Node::mesh(axle(0.09, 0.02, x, L2, 0.0), p.chrome.clone()),
+            );
+            scene.add_to(
+                j2,
+                Node::mesh(
+                    bolt_circle(
+                        8,
+                        0.12,
+                        0.009,
+                        vec3(x * 1.06, L2, 0.0),
+                        Vec3::X * x.signum(),
+                    ),
+                    p.chrome.clone(),
+                ),
+            );
+        }
+        motor(scene, j2, p, vec3(0.18, L2, 0.0), Vec3::X, 0.1, 0.16);
+
+        // ---- J3: the forearm.
+        let j3 = scene.add_to(j2, Node::group());
+        scene.add_to(
+            j3,
+            Node::mesh(
+                Geometry::rounded_box(0.3, 0.3, 0.34, 0.07, 4).translate(0.0, A3, -0.18),
+                p.white.clone(),
+            ),
+        );
+        let grille = Geometry::merge((0..5).map(|i| {
+            Geometry::rounded_box(0.012, 0.16, 0.01, 0.004, 1).translate(
+                0.152,
+                A3,
+                -0.26 + i as f32 * 0.03,
+            )
+        }));
+        scene.add_to(j3, Node::mesh(grille.clone(), p.dark.clone()));
+        scene.add_to(j3, Node::mesh(grille.scale(-1.0, 1.0, 1.0), p.dark.clone()));
+        for (x, y) in [(-0.07f32, 0.07f32), (0.07, 0.07), (0.0, -0.07)] {
+            motor(
+                scene,
+                j3,
+                p,
+                vec3(x, A3 + y, -0.35),
+                Vec3::NEG_Z,
+                0.05,
+                0.12,
+            );
+        }
+        scene.add_to(
+            j3,
+            Node::mesh(
+                Geometry::cylinder(0.105, 0.13, 0.5, 64)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, A3, 0.27),
+                p.white.clone(),
+            ),
+        );
+        scene.add_to(
+            j3,
+            Node::mesh(
+                Geometry::torus(0.11, 0.012, 10, 64).translate(0.0, A3, 0.535),
+                Material::standard(0x12141a).emissive(RING_ACCENT, 1.4),
+            ),
+        );
+        let leds = Geometry::merge((0..3).map(|i| {
+            Geometry::sphere(0.007, 12, 6).translate(0.0, A3 + 0.12, 0.2 + i as f32 * 0.03)
+        }));
+        scene.add_to(
+            j3,
+            Node::mesh(leds, Material::standard(0x0b0d11).emissive(EYE_COLOR, 3.2)),
+        );
+        badge(scene, j3, p, vec3(0.118, A3 + 0.02, 0.35), Vec3::X, 0.032);
+
+        // ---- J4: the forearm roll.
+        let j4 = scene.add_to(j3, Node::group());
+        scene.add_to(
+            j4,
+            Node::mesh(
+                Geometry::torus(0.1, 0.01, 10, 64).translate(0.0, 0.0, -0.06),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            j4,
+            Node::mesh(
+                Geometry::cylinder(0.095, 0.1, 0.24, 64)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.0, 0.06),
+                p.white.clone(),
+            ),
+        );
+        scene.add_to(
+            j4,
+            Node::mesh(
+                Geometry::torus(0.092, 0.008, 8, 64)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.0, 0.19),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            j4,
+            Node::mesh(
+                bolt_circle(8, 0.075, 0.006, vec3(0.0, 0.0, 0.18), Vec3::Z),
+                p.chrome.clone(),
+            ),
+        );
+        let fork = hull(&[(vec2(0.2, 0.0), 0.06), (vec2(L3 - J4_AT, 0.0), 0.075)]);
+        for x in [-0.085f32, 0.085] {
+            scene.add_to(
+                j4,
+                Node::mesh(side_plate(&fork, 0.03, 0.008, x), p.graphite.clone()),
+            );
+        }
+
+        // ---- J5: the wrist.
+        let j5 = scene.add_to(j4, Node::group());
+        scene.add_to(
+            j5,
+            Node::mesh(axle(0.065, 0.14, 0.0, 0.0, 0.0), p.white.clone()),
+        );
+        for x in [-0.104f32, 0.104] {
+            scene.add_to(
+                j5,
+                Node::mesh(axle(0.045, 0.012, x, 0.0, 0.0), p.chrome.clone()),
+            );
+            scene.add_to(
+                j5,
+                Node::mesh(
+                    bolt_circle(
+                        5,
+                        0.032,
+                        0.005,
+                        vec3(x * 1.08, 0.0, 0.0),
+                        Vec3::X * x.signum(),
+                    ),
+                    p.dark.clone(),
+                ),
+            );
+        }
+        scene.add_to(
+            j5,
+            Node::mesh(
+                Geometry::cylinder(0.055, 0.06, 0.13, 48)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.0, 0.08),
+                p.white.clone(),
+            ),
+        );
+
+        // ---- J6: the flange, gripper, and expressive camera eye.
+        let j6 = scene.add_to(j5, Node::group());
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::cylinder(0.068, 0.068, 0.022, 48)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.0, 0.011),
+                p.chrome.clone(),
+            ),
+        );
+        scene.add_to(
+            j6,
+            Node::mesh(
+                bolt_circle(6, 0.05, 0.007, vec3(0.0, 0.0, 0.022), Vec3::Z),
+                p.dark.clone(),
+            ),
+        );
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::cylinder(0.058, 0.058, 0.03, 48)
+                    .rotate_x(deg(90.0))
+                    .translate(0.0, 0.0, 0.04),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::rounded_box(0.26, 0.085, 0.08, 0.02, 3).translate(0.0, 0.0, 0.104),
+                p.graphite.clone(),
+            ),
+        );
+        for y in [0.035f32, -0.035] {
+            scene.add_to(
+                j6,
+                Node::mesh(
+                    Geometry::rounded_box(0.24, 0.016, 0.014, 0.005, 1).translate(0.0, y, 0.15),
+                    p.chrome.clone(),
+                ),
+            );
+        }
+        let status = scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::sphere(0.009, 16, 8).translate(0.11, -0.043, 0.09),
+                Material::standard(0x0b0d11).emissive(EYE_COLOR, 0.0),
+            ),
+        );
+
+        // Camera eye module
+        let cam = Geometry::rounded_box(0.115, 0.064, 0.092, 0.018, 3).translate(
+            EYE.x,
+            EYE.y - 0.002,
+            EYE.z - 0.04,
+        );
+        scene.add_to(j6, Node::mesh(cam, p.white.clone()));
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::cylinder(0.027, 0.031, 0.03, 40)
+                    .rotate_x(deg(90.0))
+                    .translate(EYE.x, EYE.y, EYE.z + 0.015),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::torus(0.025, 0.004, 8, 40).translate(EYE.x, EYE.y, EYE.z + 0.03),
+                p.chrome.clone(),
+            ),
+        );
+        scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::sphere_partial(0.022, 32, 12, 0.0, deg(60.0))
+                    .rotate_x(deg(90.0))
+                    .translate(EYE.x, EYE.y, EYE.z + 0.02),
+                p.glass.clone(),
+            ),
+        );
+        let iris = scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::circle(0.013, 28),
+                Material::standard(0x0b0d11).emissive(EYE_COLOR, 0.0),
+            )
+            .at(EYE.x, EYE.y, EYE.z + 0.033),
+        );
+        // Glowing circular sensor halo around the camera lens
+        let eye_ring = scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::torus(0.023, 0.0032, 8, 40),
+                Material::standard(0x0b0d11).emissive(EYE_COLOR, 0.0),
+            )
+            .at(EYE.x, EYE.y, EYE.z + 0.032),
+        );
+        // Prominent dual LED sensor strip mounted on the front face of the gripper block
+        let sensor_geo = Geometry::merge([
+            Geometry::rounded_box(0.056, 0.011, 0.008, 0.003, 1).translate(-0.072, 0.0, 0.146),
+            Geometry::rounded_box(0.056, 0.011, 0.008, 0.003, 1).translate(0.072, 0.0, 0.146),
+            Geometry::sphere(0.008, 16, 8).translate(0.0, 0.0, 0.148),
+        ]);
+        let sensor_bar = scene.add_to(
+            j6,
+            Node::mesh(
+                sensor_geo,
+                Material::standard(0x0b0d11).emissive(EYE_COLOR, 0.0),
+            ),
+        );
+        let lid = scene.add_to(
+            j6,
+            Node::mesh(
+                Geometry::rounded_box(0.058, 0.032, 0.006, 0.003, 1),
+                p.graphite.clone(),
+            )
+            .at(EYE.x, EYE.y + 0.03, EYE.z + 0.036),
+        );
+        let lens = vec3(EYE.x, EYE.y, EYE.z + 0.035);
+        let eye_light = scene.add_to(
+            j6,
+            Node::light(Light::spot(EYE_COLOR, 0.0, deg(18.0), 0.55).pointing(Vec3::Z))
+                .with_position(lens),
+        );
+        let beam = scene.add_to(
+            j6,
+            Node::mesh(
+                crate::effects::beam(2.7, 0.85),
+                Material::glow(EYE_COLOR, 0.0),
+            )
+            .with_position(lens)
+            .shadows(false, false),
+        );
+
+        let fingers = [-1.0f32, 1.0].map(|x| {
+            let finger = scene.add_to(j6, Node::group());
+            scene.add_to(
+                finger,
+                Node::mesh(
+                    Geometry::rounded_box(0.03, 0.06, 0.07, 0.008, 2).translate(
+                        x * 0.015,
+                        0.0,
+                        0.155,
+                    ),
+                    p.graphite.clone(),
+                ),
+            );
+            scene.add_to(
+                finger,
+                Node::mesh(
+                    Geometry::rounded_box(0.024, 0.055, 0.12, 0.007, 2).translate(
+                        x * 0.012,
+                        0.0,
+                        0.215,
+                    ),
+                    p.white.clone(),
+                ),
+            );
+            scene.add_to(
+                finger,
+                Node::mesh(
+                    Geometry::rounded_box(0.008, 0.05, 0.06, 0.003, 1).translate(
+                        -x * 0.003,
+                        0.0,
+                        0.245,
+                    ),
+                    p.rubber.clone(),
+                ),
+            );
+            let bolts = Geometry::merge(
+                [0.14f32, 0.17]
+                    .iter()
+                    .map(|z| rod(0.005, 0.004, vec3(x * 0.031, 0.0, *z), Vec3::X * x, 6)),
+            );
+            scene.add_to(finger, Node::mesh(bolts, p.chrome.clone()));
+            finger
+        });
+
+        let spring_body = scene.add(Node::group());
+        scene.add_to(
+            spring_body,
+            Node::mesh(
+                Geometry::cylinder(0.045, 0.045, 0.42, 32).translate(0.0, 0.21, 0.0),
+                p.graphite.clone(),
+            ),
+        );
+        scene.add_to(
+            spring_body,
+            Node::mesh(Geometry::sphere(0.05, 24, 12), p.chrome.clone()),
+        );
+        let spring_rod = scene.add(Node::group());
+        scene.add_to(
+            spring_rod,
+            Node::mesh(
+                Geometry::cylinder(0.018, 0.018, 0.45, 16).translate(0.0, 0.225, 0.0),
+                p.chrome.clone(),
+            ),
+        );
+        scene.add_to(
+            spring_rod,
+            Node::mesh(Geometry::sphere(0.035, 24, 12), p.chrome.clone()),
+        );
+
+        Arm {
+            joints: [j1, j2, j3, j4, j5, j6],
+            fingers,
+            spring_body,
+            spring_rod,
+            status,
+            sensor_bar,
+            eye_ring,
+            ring,
+            iris,
+            lid,
+            eye_light,
+            beam,
+            ring_light,
+        }
+    }
+
+    pub fn apply(&self, scene: &mut Scene, q: &Joints, gap: f32, face: &Expression) {
+        for (node, local) in self.joints.iter().zip(chain(q)) {
+            let (_, rotation, translation) = local.to_scale_rotation_translation();
+            let n = &mut scene[*node];
+            n.position = translation;
+            n.rotation = rotation;
+        }
+        let gap = gap.clamp(0.0, OPEN);
+        scene[self.fingers[0]].position = vec3(-gap, 0.0, 0.0);
+        scene[self.fingers[1]].position = vec3(gap, 0.0, 0.0);
+
+        let a = scene.local_to_world(self.joints[0], vec3(0.0, 0.16, -0.27));
+        let b = scene.local_to_world(self.joints[1], vec3(0.0, 0.42, -0.19));
+        let dir = (b - a).normalize_or(Vec3::Y);
+        scene[self.spring_body].position = a;
+        scene[self.spring_body].rotation = Quat::from_rotation_arc(Vec3::Y, dir);
+        scene[self.spring_rod].position = b;
+        scene[self.spring_rod].rotation = Quat::from_rotation_arc(Vec3::Y, -dir);
+
+        let panic = face.panic.clamp(0.0, 1.0);
+        let eye_col = Rgb::hex(EYE_COLOR).lerp(Rgb::hex(PANIC_COLOR), panic);
+        let ring_col = Rgb::hex(RING_ACCENT);
+
+        if let Some(m) = scene[self.ring].material_mut() {
+            m.emissive = ring_col;
+            m.emissive_intensity = face.ring * (0.75 + 0.85 * panic);
+        }
+        if let Some(m) = scene[self.status].material_mut() {
+            m.emissive = eye_col;
+            m.emissive_intensity = face.status * (1.0 + 0.8 * panic);
+        }
+        if let Some(m) = scene[self.sensor_bar].material_mut() {
+            m.emissive = eye_col;
+            m.emissive_intensity = 2.4 + 9.5 * panic;
+        }
+        if let Some(m) = scene[self.eye_ring].material_mut() {
+            m.emissive = eye_col;
+            m.emissive_intensity = 2.2 + 9.0 * panic;
+        }
+        if let Some(m) = scene[self.iris].material_mut() {
+            m.emissive = eye_col;
+            m.emissive_intensity = face.eye * (1.0 + 0.75 * panic);
+        }
+
+        let lid = face.lid.clamp(0.0, 1.0);
+        scene[self.iris].scale = vec3(1.0, lid.max(0.06), 1.0);
+        scene[self.lid].position = vec3(EYE.x, EYE.y + 0.012 + 0.018 * lid, EYE.z + 0.036);
+        scene[self.lid].scale = vec3(1.0, 1.0 - 0.7 * lid, 1.0);
+
+        let eye = face.eye * lid;
+        if let Some(light) = scene[self.eye_light].light_mut() {
+            *light.intensity_mut() = eye * 0.65;
+        }
+        if let Some(light) = scene[self.ring_light].light_mut() {
+            *light.intensity_mut() = face.ring * 0.14;
+        }
+        let beam = eye * face.beam;
+        scene[self.beam].visible = beam > 0.0;
+        if let Some(m) = scene[self.beam].material_mut() {
+            m.color = eye_col * beam * 0.065;
+        }
+    }
+}
